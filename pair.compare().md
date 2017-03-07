@@ -1,3 +1,5 @@
+# Comparison Operators
+
 ```
 operator==(pair<type1, type2> p1, pair<type1, type2> p2)
 operator!=(pair<type1, type2> p1, pair<type1, type2> p2)
