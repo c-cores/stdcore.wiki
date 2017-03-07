@@ -11,6 +11,6 @@ Contains two values of different types to facilitate comparison, search, and sor
 
 * [pair()](pair.pair())
 
-## External Functions
+## Non-Member Functions
 
 * [compare()](pair.compare())
