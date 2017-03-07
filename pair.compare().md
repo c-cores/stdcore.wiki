@@ -1,4 +1,5 @@
-# Comparison Operators
+# [pair](pair) operators <[std/pair.h](https://github.com/nbingham1/stdcore/blob/master/std/pair.h)>
+
 
 ```
 operator==(pair<type1, type2> p1, pair<type1, type2> p2)
