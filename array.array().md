@@ -1,4 +1,4 @@
-# [array|array]::array() <std/array.h>
+# [array](array)::array() <[std/array.h](https://github.com/nbingham1/stdcore/blob/master/std/array.h)>
 
 ## Construct array
 
