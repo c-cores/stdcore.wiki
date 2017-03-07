@@ -1,5 +1,3 @@
-# The Standard Core
-
 Welcome to the Standard Core. This is a library for standard containers and their associated algorithms. It was created in response to perceived shortcomings of the C++ Standard Library's API. I make no claims that this code is optimized, verified, secured, or stabilized. It is provided as is with no guarantee and no promises. However, it is simpler, cleaner, and more expressive. So let's get started.
 
 # Linking
