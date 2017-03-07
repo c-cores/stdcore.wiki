@@ -2,7 +2,8 @@
 
 ## Members Variables
 
-* **first**, **second**
+* `type1 first`
+* `type2 second`
 
 ## Member Functions
 
