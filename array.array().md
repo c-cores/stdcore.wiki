@@ -1,3 +1,5 @@
+# [array|array]::array() <std/array.h>
+
 ## Construct array
 
 Constructs an array, initializing its contents depending on the constructor version used:
