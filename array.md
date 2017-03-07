@@ -1,3 +1,5 @@
+template <class value_type> struct array
+
 This is a dynamically allocated array structure.
 
 ```c++
