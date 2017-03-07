@@ -28,3 +28,9 @@
 * [ascii_stream](ascii_stream)
 * [binary_stream](binary_stream)
 * [stream_flush](stream_flush)
+
+## Algorithm
+
+* [algorithm](algorithm)
+* [sort](sort)
+* [search](search)
