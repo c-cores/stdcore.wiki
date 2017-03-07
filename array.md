@@ -21,10 +21,10 @@ int main()
 
 ## Functions
 
-* [array()](array::array)
-* [values()](array::values)
-* [size()](array::size)
-* [at()](array::at)
-* [get()](array::get)
-* [ptr()](array::ptr)
-* [operator[]](array::operator[])
+* [array()](array.array())
+* [values()](array.values())
+* [size()](array.size())
+* [at()](array.at())
+* [get()](array.get())
+* [ptr()](array.ptr())
+* [operator[]()](array.operator[]())
