@@ -21,7 +21,13 @@ int main()
 * [array::iterator](array_iterator)
 * [array::const_iterator](array_const_iterator)
 
-## Functions
+## Member Variables
+
+* `value_type data`
+* `int count`
+* `int capacity`
+
+## Member Functions
 
 * [array()](array.array())
 * [values()](array.values())
