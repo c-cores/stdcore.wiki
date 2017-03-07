@@ -9,13 +9,6 @@
 
 * [pair()](pair.pair())
 
-## Supported Comparisons
+## External Functions
 
-```
-operator==(pair<type1, type2> p1, pair<type1, type2> p2)
-operator!=(pair<type1, type2> p1, pair<type1, type2> p2)
-operator<(pair<type1, type2> p1, pair<type1, type2> p2)
-operator>(pair<type1, type2> p1, pair<type1, type2> p2)
-operator<=(pair<type1, type2> p1, pair<type1, type2> p2)
-operator>=(pair<type1, type2> p1, pair<type1, type2> p2)
-```
+* [compare()](pair.compare())
