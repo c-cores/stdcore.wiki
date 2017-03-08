@@ -38,6 +38,45 @@ Basic functions necessary for algorithm execution.
 #### `operator bool()`
 check's whether this iterator points to a valid position in the fill container.
 
+#### `value_type operator*()`
+return's this iterator's value.
+
+#### `const value_type *operator->()`
+The dot operator for this iterator's value.
+
+#### `const value_type *ptr()`
+return's a pointer to this iterator's value.
+
+#### `value_type get()`
+return's this iterator's value.
+
+#### `const_iterator &ref()`
+This is a placeholder function. It just returns the same iterator.
+
+#### `int idx()`
+return's `index`.
+
+#### `const_iterator &operator++()`
+Increments the iterator to the next `index` value.
+
+#### `const_iterator &operator--()`
+Decrements the iterator to the previous `index` value.
+
+#### `const_iterator &operator+=(int n)`
+Increments the iterator by `n`.
+
+#### `const_iterator &operator-=(int n)`
+Decrements the iterator by `n`.
+
+#### `const_iterator operator+(int n)`
+Returns the iterator `n` elements ahead of this one.
+
+#### `const_iterator operator-(int n)`
+Returns the iterator `n` elements behind this one.
+
+
+
+
 ## Examples
 
 ```c++
