@@ -112,7 +112,8 @@ sets the contents of this fill container equal the contents of another.
 ## Non-Member Functions
 ### Comparison
 
-#### ```c++
+#### fill/fill
+```c++
 bool operator==(fill<value_type1> s1, fill<value_type2> s2)
 bool operator!=(fill<value_type1> s1, fill<value_type2> s2)
 bool operator<(fill<value_type1> s1, fill<value_type2> s2)
@@ -122,19 +123,23 @@ bool operator>=(fill<value_type1> s1, fill<value_type2> s2)
 ```
 Compares two fill containers by comparing `value` followed by `count`.
 
+#### fill/slice
+```c++
+bool operator==(fill<value_type1> s1, core::slice<container2> s2)
+bool operator!=(fill<value_type1> s1, core::slice<container2> s2)
+bool operator<(fill<value_type1> s1, core::slice<container2> s2)
+bool operator>(fill<value_type1> s1, core::slice<container2> s2)
+bool operator<=(fill<value_type1> s1, core::slice<container2> s2)
+bool operator>=(fill<value_type1> s1, core::slice<container2> s2)
+bool operator==(core::slice<container1> s1, fill<value_type2> s2)
+bool operator!=(core::slice<container1> s1, fill<value_type2> s2)
+bool operator<(core::slice<container1> s1, fill<value_type2> s2)
+bool operator>(core::slice<container1> s1, fill<value_type2> s2)
+bool operator<=(core::slice<container1> s1, fill<value_type2> s2)
+bool operator>=(core::slice<container1> s1, fill<value_type2> s2)
+```
+
 Compares a fill container to a generic slice by calling `compare()`.
-* `bool operator==(fill<value_type1> s1, core::slice<container2> s2)`
-* `bool operator!=(fill<value_type1> s1, core::slice<container2> s2)`
-* `bool operator<(fill<value_type1> s1, core::slice<container2> s2)`
-* `bool operator>(fill<value_type1> s1, core::slice<container2> s2)`
-* `bool operator<=(fill<value_type1> s1, core::slice<container2> s2)`
-* `bool operator>=(fill<value_type1> s1, core::slice<container2> s2)`
-* `bool operator==(core::slice<container1> s1, fill<value_type2> s2)`
-* `bool operator!=(core::slice<container1> s1, fill<value_type2> s2)`
-* `bool operator<(core::slice<container1> s1, fill<value_type2> s2)`
-* `bool operator>(core::slice<container1> s1, fill<value_type2> s2)`
-* `bool operator<=(core::slice<container1> s1, fill<value_type2> s2)`
-* `bool operator>=(core::slice<container1> s1, fill<value_type2> s2)`
 
 ## Examples
 
