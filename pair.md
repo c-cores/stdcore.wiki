@@ -18,15 +18,21 @@ Contains two values of different types to facilitate comparison, search, and sor
 ## Member Functions
 ### Constructor
 Constructs a pair, initializing its contents depending on the constructor version used.
-* `pair()` is the default constructor, calling the default constructors of `first` and `second`.
-* `pair(type1 f, type2 s)` sets `first` to `f` and `second` to `s`.
+#### `pair()`
+is the default constructor, calling the default constructors of `first` and `second`.
+
+#### `pair(type1 f, type2 s)`
+sets `first` to `f` and `second` to `s`.
 
 ## Non-Member Functions
 ### Comparison
+#### pair/pair
+```c++
+operator==(pair<type1, type2> p1, pair<type1, type2> p2)
+operator!=(pair<type1, type2> p1, pair<type1, type2> p2)
+operator<(pair<type1, type2> p1, pair<type1, type2> p2)
+operator>(pair<type1, type2> p1, pair<type1, type2> p2)
+operator<=(pair<type1, type2> p1, pair<type1, type2> p2)
+operator>=(pair<type1, type2> p1, pair<type1, type2> p2)
+```
 Compares two pairs by comparing `first` followed by `second`.
-* `operator==(pair<type1, type2> p1, pair<type1, type2> p2)`
-* `operator!=(pair<type1, type2> p1, pair<type1, type2> p2)`
-* `operator<(pair<type1, type2> p1, pair<type1, type2> p2)`
-* `operator>(pair<type1, type2> p1, pair<type1, type2> p2)`
-* `operator<=(pair<type1, type2> p1, pair<type1, type2> p2)`
-* `operator>=(pair<type1, type2> p1, pair<type1, type2> p2)`
