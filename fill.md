@@ -19,7 +19,7 @@
 Stores a counted number of duplicate elements.
 
 ## Member Types
-* `typedef value_type type` so that slices and other generic wrappers can access this containers `value_type`
+* `typedef value_type type` so that generic wrappers can access this containers `value_type`
 * `typedef const_iterator iterator` so that algorithms dependent upon iterator work.
 * [fill::const_iterator](fill_const_iterator)
 
@@ -52,15 +52,20 @@ Basic functions necessary for algorithm execution.
 * `value_type operator[](int i)` returns `value`.
 
 ### Slicing
-* [deref()](fill.deref())
-* [sample()](fill.sample())
+* `slice<fill<value_type> > deref()` wraps this fill with a [slice](slice). This is particularly useful if an algorithm gives you a container filled with iterators. You can convert it into a [slice](slice) with a single call to this function.
+* `slice<range<iterator> > sub(int start, int end)` returns a [slice](slice) of this container of the elements within the range [`start`,`end`).
+* `slice<range<iterator> > sub(int start)` returns a [slice](slice) of this container of the elements after `start`.
+* `slice<range<iterator> > sub()` returns a [slice](slice) of all the elements in this container.
+* `static slice<range<const_iterator> > sub(const_iterator start, const_iterator end)` returns a [slice](slice) of all the elements within the range [`start`,`end`) of a fill container.
+* `fill<value_type> subcpy(int start, int end)` see above. This returns a copy instead of a [slice](slice).
+* `fill<value_type> subcpy(int start)` see above. This returns a copy instead of a [slice](slice).
+* `fill<value_type> subcpy()` see above. This returns a copy instead of a [slice](slice).
+* `fill<typename container::iterator> sample(container &c)` uses the values of the fill container as indices into `c`. Returns another fill container with the indexed value from `c`.
 * [idx()](fill.idx())
-* [sub()](fill.sub())
-* [subcpy()](fill.subcpy())
 
 ### Modifiers
-* [swap()](fill.swap())
-* [operator=()](fill.operator=())
+* `void swap(fill<value_type> &root)` swaps the contents of this fill container with another.
+* `fill<value_type> &operator=(const fill<value_type> &root)` sets the contents of this fill container equal the contents of another.
 
 ## Non-Member Functions
 ### Comparison
