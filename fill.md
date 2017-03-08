@@ -99,7 +99,7 @@ see above. This returns a copy instead of a [slice](slice).
 #### `fill<typename container::iterator> sample(container &c)`
 uses the values of the fill container as indices into `c`. Returns another fill container with the indexed value from `c`.
 
-* `fill<int> idx()`
+#### `fill<int> idx()`
 This is the inverse of `sample()`.
 
 ### Modifiers
@@ -111,13 +111,16 @@ sets the contents of this fill container equal the contents of another.
 
 ## Non-Member Functions
 ### Comparison
+
+#### ```c++
+bool operator==(fill<value_type1> s1, fill<value_type2> s2)
+bool operator!=(fill<value_type1> s1, fill<value_type2> s2)
+bool operator<(fill<value_type1> s1, fill<value_type2> s2)
+bool operator>(fill<value_type1> s1, fill<value_type2> s2)
+bool operator<=(fill<value_type1> s1, fill<value_type2> s2)
+bool operator>=(fill<value_type1> s1, fill<value_type2> s2)
+```
 Compares two fill containers by comparing `value` followed by `count`.
-* `bool operator==(fill<value_type1> s1, fill<value_type2> s2)`
-* `bool operator!=(fill<value_type1> s1, fill<value_type2> s2)`
-* `bool operator<(fill<value_type1> s1, fill<value_type2> s2)`
-* `bool operator>(fill<value_type1> s1, fill<value_type2> s2)`
-* `bool operator<=(fill<value_type1> s1, fill<value_type2> s2)`
-* `bool operator>=(fill<value_type1> s1, fill<value_type2> s2)`
 
 Compares a fill container to a generic slice by calling `compare()`.
 * `bool operator==(fill<value_type1> s1, core::slice<container2> s2)`
