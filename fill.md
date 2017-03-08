@@ -61,7 +61,7 @@ Basic functions necessary for algorithm execution.
 * `fill<value_type> subcpy(int start)` see above. This returns a copy instead of a [slice](slice).
 * `fill<value_type> subcpy()` see above. This returns a copy instead of a [slice](slice).
 * `fill<typename container::iterator> sample(container &c)` uses the values of the fill container as indices into `c`. Returns another fill container with the indexed value from `c`.
-* [idx()](fill.idx())
+* `fill<int> idx()` calls `value`s `idx()` function and constructs a fill container with the result. This is the inverse of `sample()`.
 
 ### Modifiers
 * `void swap(fill<value_type> &root)` swaps the contents of this fill container with another.
