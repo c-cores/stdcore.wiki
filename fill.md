@@ -19,7 +19,8 @@
 Stores a counted number of duplicate elements.
 
 ## Member Types
-* [fill::iterator](fill_const_iterator)
+* `typedef value_type type` so that slices and other generic wrappers can access this containers `value_type`
+* `typedef const_iterator iterator` so that algorithms dependent upon iterator work.
 * [fill::const_iterator](fill_const_iterator)
 
 ## Member Variables
@@ -47,8 +48,8 @@ Basic functions necessary for algorithm execution.
 ### Accessors
 * `value_type front()` returns `value`.
 * `value_type back()` returns `value`.
-* `value_type get(int i)` returns `value`
-* `value_type operator[](int i)` returns `value`
+* `value_type get(int i)` returns `value`.
+* `value_type operator[](int i)` returns `value`.
 
 ### Slicing
 * [deref()](fill.deref())
@@ -70,6 +71,7 @@ Compares two fill containers by comparing `value` followed by `count`.
 * `bool operator>(fill<value_type1> s1, fill<value_type2> s2)`
 * `bool operator<=(fill<value_type1> s1, fill<value_type2> s2)`
 * `bool operator>=(fill<value_type1> s1, fill<value_type2> s2)`
+
 Compares a fill container to a generic slice by calling `compare()`.
 * `bool operator==(fill<value_type1> s1, core::slice<container2> s2)`
 * `bool operator!=(fill<value_type1> s1, core::slice<container2> s2)`
