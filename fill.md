@@ -151,8 +151,12 @@ using namespace core;
 
 int main()
 {
-    fill<int> f(0, 10);
+    fill<int> f(10, 5);
     cout << f << endl;
     return 0;
 }
+```
+
+```
+{5, 5, 5, 5, 5, 5, 5, 5, 5, 5}
 ```
