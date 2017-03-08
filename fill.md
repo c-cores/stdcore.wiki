@@ -52,7 +52,9 @@ Basic functions necessary for algorithm execution.
 * `value_type operator[](int i)` returns `value`.
 
 ### Slicing
-* `slice<fill<value_type> > deref()` wraps this fill with a [slice](slice). This is particularly useful if an algorithm gives you a container filled with iterators. You can convert it into a [slice](slice) with a single call to this function.
+#### `slice<fill<value_type> > deref()`
+wraps this fill with a [slice](slice). This is particularly useful if an algorithm gives you a container filled with iterators. You can convert it into a [slice](slice) with a single call to this function.
+
 * `slice<range<iterator> > sub(int start, int end)` returns a [slice](slice) of this container of the elements within the range [`start`,`end`).
 * `slice<range<iterator> > sub(int start)` returns a [slice](slice) of this container of the elements after `start`.
 * `slice<range<iterator> > sub()` returns a [slice](slice) of all the elements in this container.
