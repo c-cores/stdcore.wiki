@@ -1,4 +1,12 @@
-Welcome to the Standard Core. This is a library for standard containers and their associated algorithms. It was created in response to perceived shortcomings of the C++ Standard Library's API. I make no claims that this code is optimized, verified, secured, or stabilized. It is provided as is with no guarantee and no promises. However, it is simpler, cleaner, and more expressive. So let's get started.
+Welcome to the Standard Core. This is a library for standard containers and their associated algorithms. I make no claims that this code is optimized, verified, secured, or stabilized. It is provided as is with no guarantee and no promises. However, it is simple, clean, and expressive. So let's get started.
+
+# Why does this exist?
+
+I've been working with C++ for over a decade at this point. Every now and then, I would need to do something that the C++ Standard Library couldn't do. So I would make the necessary thing and move on. After a while, I noticed that I had managed to implement a full standard library scattered throughout my code base. So, I pulled it all together into a library, and well... here we are.
+
+## Why should I care?
+
+Primarily, this library is an interesting case study of a different programming paradigm, the primary goal of which is expressiveness.
 
 # Linking
 
