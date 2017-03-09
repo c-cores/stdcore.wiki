@@ -66,16 +66,16 @@ returns an iterator to the `i`th element.
 
 ### Accessors
 #### `value_type front()`
-returns `value`.
+Returns the value of the first element: `start`.
 
 #### `value_type back()`
-returns `value`.
+Returns the value of the last element: `finish-1`.
 
 #### `value_type get(int i)`
-returns `value`.
+Returns the value of the `i`th element: `start+i`.
 
 #### `value_type operator[](int i)`
-returns `value`.
+Returns the value of the `i`th element: `start+i`.
 
 ### Slicing
 #### `slice<range<value_type> > deref()`
