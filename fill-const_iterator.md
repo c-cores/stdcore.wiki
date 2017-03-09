@@ -5,10 +5,10 @@
 * [Member Functions](#member-functions)
     * [Constructor](#constructor)
     * [Utility](#utility)
-    * [Accessors](#iterators)
-    * [Iteration](#accessors)
+    * [Accessors](#accessors)
+    * [Iteration](#iteration)
     * [Slicing](#slicing)
-    * [Comparison](#modifiers)
+    * [Comparison](#comparison)
 * [Examples](#examples)
 
 ***
