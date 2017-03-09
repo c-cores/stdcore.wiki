@@ -7,8 +7,8 @@
     * [Utility](#utility)
     * [Accessors](#accessors)
     * [Iteration](#iteration)
-    * [Slicing](#slicing)
     * [Comparison](#comparison)
+    * [Slicing](#slicing)
 * [Examples](#examples)
 
 ***
