@@ -75,6 +75,9 @@ returns `value`.
 #### `slice<fill<value_type> > deref()`
 wraps this fill with a [slice](slice). This is particularly useful if an algorithm gives you a container filled with iterators. You can convert it into a [slice](slice) with a single call to this function.
 
+#### `fill<int> idx()`
+This is orthogonal to `deref()`. If this container is filled with iterators, it returns the index of each iterator.
+
 #### `slice<range<iterator> > sub(int start, int end)`
 returns a [slice](slice) of this container of the elements within the range [`start`,`end`).
 
@@ -98,9 +101,6 @@ see above. This returns a copy instead of a [slice](slice).
 
 #### `fill<typename container::iterator> sample(container &c)`
 uses the values of the fill container as indices into `c`. Returns another fill container with the indexed value from `c`.
-
-#### `fill<int> idx()`
-This is the inverse of `sample()`.
 
 ### Modifiers
 #### `void swap(fill<value_type> &root)`
