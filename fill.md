@@ -110,10 +110,14 @@ fill<typename container::const_iterator> sample(const container &c)
 uses the values of the fill container as indices into `c`. Returns another fill container with the indexed value from `c`.
 
 ### Modifiers
-`void swap(fill<value_type> &root)`
+```c++
+void swap(fill<value_type> &root)
+```
 swaps the contents of this fill container with another.
 
-`fill<value_type> &operator=(const fill<value_type> &root)`
+```c++
+fill<value_type> &operator=(const fill<value_type> &root)
+```
 sets the contents of this fill container equal the contents of another.
 
 ## Non-Member Functions
