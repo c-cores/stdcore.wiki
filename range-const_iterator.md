@@ -26,82 +26,80 @@ Points to a location in a range container.
 ## Member Functions
 
 ### Constructor
-
-#### `const_iterator()`
+`const_iterator()`
 The default constructor. `root` is set to `NULL`.
 
-#### `const_iterator(const range<value_type> *root, value_type value)`
+`const_iterator(const range<value_type> *root, value_type value)`
 This sets `root` and `value` directly. It's protected member that should only be used by the parent container.
 
 ### Utility
-Basic functions necessary for algorithm execution.
-#### `operator bool()`
-check's whether this iterator points to a valid value in the range container.
+`operator bool()`
+checks whether this iterator points to a valid value in the range container.
 
 ### Accessors
 
-#### `value_type operator*()`
-return's this iterator's value.
+`value_type operator*()`
+returns this iterator's value.
 
-#### `const value_type *operator->()`
+`const value_type *operator->()`
 The dot operator for this iterator's value.
 
-#### `const value_type *ptr()`
-return's a pointer to this iterator's value.
+`const value_type *ptr()`
+returns a pointer to this iterator's value.
 
-#### `value_type get()`
-return's this iterator's value.
+`value_type get()`
+returns this iterator's value.
 
-#### `const_iterator &ref()`
+`const_iterator &ref()`
 This is a placeholder function. It just returns the same iterator.
 
-#### `int idx()`
-return's the current index of this iterator. `value - start`
+`int idx()`
+returns the current index of this iterator. `value - start`
 
 ### Iteration
 
-#### `const_iterator &operator++()`
+`const_iterator &operator++()`
 Increments the iterator to the next `value`.
 
-#### `const_iterator &operator--()`
+`const_iterator &operator--()`
 Decrements the iterator to the previous `value`.
 
-#### `const_iterator &operator+=(int n)`
+`const_iterator &operator+=(int n)`
 Increments the iterator by `n`.
 
-#### `const_iterator &operator-=(int n)`
+`const_iterator &operator-=(int n)`
 Decrements the iterator by `n`.
 
-#### `const_iterator operator+(int n)`
+`const_iterator operator+(int n)`
 Returns the iterator `n` elements ahead of this one.
 
-#### `const_iterator operator-(int n)`
+`const_iterator operator-(int n)`
 Returns the iterator `n` elements behind this one.
 
 ### Comparison
 
-#### `bool operator==(const_iterator i)`
+`bool operator==(const_iterator i)`
 Checks equality between iterators.
 
-#### `bool operator!=(const_iterator i)`
+`bool operator!=(const_iterator i)`
 Checks inequality between iterators.
 
-#### `int operator-(const_iterator i)`
+`int operator-(const_iterator i)`
 Returns the number of elements between `i` and this iterator.
 
 ### Slicing
 
-#### `slice<range<const_iterator> > sub(int length)`
-Returns a slice starting at this iterator with length `length`.
+```c++
+slice<range<const_iterator> > sub(int length)
+range<value_type> subcpy(int length)
+```
+Returns a slice or copy starting at this iterator with length `length`.
 
-#### `range<value_type> subcpy(int length)`
-Returns a range copy starting at this iterator of length `length`.
-
-#### `slice<range<const_iterator> > sub()`
-Returns a slice from this iterator to the end of the container.
-
-#### `range<value_type> subcpy()`
-Returns a range copy from this iterator to the end of the container.
+```c++
+slice<range<const_iterator> > sub()
+range<value_type> subcpy()
+```
+Returns a slice or copy from this iterator to the end of the container.
 
 ## Examples
 
