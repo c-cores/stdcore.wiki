@@ -54,39 +54,34 @@ copy the elements within the iterator range [left,right) into this array.
 
 ### Utility
 Basic functions necessary for algorithm execution.
-#### `int size()`
+`int size()`
 Returns `count`.
 
 ### Iterators
-#### begin()
 ```c++
 iterator begin()
 const_iterator begin() const
 ```
 Returns an iterator to the first element.
 
-#### end()
 ```c++
 iterator end()
 const_iterator end() const
 ```
 returns an iterator to one after the last element.
 
-#### rbegin()
 ```c++
 iterator rbegin()
 const_iterator rbegin() const
 ```
 returns an iterator to the last element.
 
-#### rend()
 ```c++
 iterator rend()
 const_iterator rend() const
 ```
 returns an iterator to one before the first element.
 
-#### at(int i)
 ```c++
 iterator at(int i)
 const_iterator at(int i) const
@@ -94,23 +89,23 @@ const_iterator at(int i) const
 returns an iterator to the `i`th element.
 
 ### Accessors
-#### `value_type &front()`
+`value_type &front()`
 Returns the value of the first element.
 
-#### `value_type &back()`
+`value_type &back()`
 Returns the value of the last element.
 
-#### `value_type &get(int i)`
+`value_type &get(int i)`
 Returns the value of the `i`th element.
 
-#### `value_type *ptr(int i)`
+`value_type *ptr(int i)`
 Returns a pointer to the `i`th element.
 
-#### `value_type &operator[](int i)`
+`value_type &operator[](int i)`
 Returns the value of the `i`th element.
 
 ### Slicing
-#### `slice<array<value_type> > deref()`
+`slice<array<value_type> > deref()`
 wraps this array with a [slice](slice). This is particularly useful if an algorithm gives you a container filled with iterators. You can convert it into a [slice](slice) with a single call to this function.
 
 #### `array<int> idx()`
