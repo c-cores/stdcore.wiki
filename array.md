@@ -32,10 +32,9 @@ This structure implements dynamic array.
 
 ### Constructor
 
-#### `array()`
+`array()`
 The default constructor, initializes `data` to `NULL`, `count` to `0` and `capacity` to `0`.
 
-#### Copy Constructors
 ```c++
 array(const value_type &value)
 array(const container_type &store)
@@ -43,7 +42,6 @@ array(const array<value_type> &store)
 ```
 Copy the contents of another container into this array.
 
-#### Range Constructors
 ```c++
 array(iterator left, iterator right)
 array(const_iterator left, const_iterator right)
@@ -53,7 +51,6 @@ array(typename container_type::const_iterator left, typename container_type::con
 copy the elements within the iterator range [left,right) into this array.
 
 ### Utility
-Basic functions necessary for algorithm execution.
 `int size()`
 Returns `count`.
 
@@ -108,32 +105,35 @@ Returns the value of the `i`th element.
 `slice<array<value_type> > deref()`
 wraps this array with a [slice](slice). This is particularly useful if an algorithm gives you a container filled with iterators. You can convert it into a [slice](slice) with a single call to this function.
 
-#### `array<int> idx()`
+`array<int> idx()`
 This is orthogonal to `deref()`. If this container is filled with iterators, it returns the index of each iterator.
 
-#### `slice<array<iterator> > sub(int start, int end)`
-returns a [slice](slice) of this container of the elements within the range [`start`,`end`).
+```c++
+slice<range<iterator> > sub(int start, int end)
+slice<range<const_iterator> > sub(int start, int end) const
+array<value_type> subcpy(int start, int end) const
+```
+returns a [slice](slice) or copy of the elements within the range [`start`,`end`).
 
-#### `slice<array<iterator> > sub(int start)`
-returns a [slice](slice) of this container of the elements after `start`.
+```c++
+slice<range<iterator> > sub(int start)
+slice<range<const_iterator> > sub(int start) const
+array<value_type> subcpy(int start) const
+```
+returns a [slice](slice) or copy of this container of the elements after `start`.
 
-#### `slice<array<iterator> > sub()`
-returns a [slice](slice) of all the elements in this container.
+```c++
+slice<array<iterator> > sub()
+slice<array<const_iterator> > sub() const
+array<value_type> subcpy()
+```
+returns a [slice](slice) or copy of all the elements in this container.
 
 #### `static slice<array<const_iterator> > sub(const_iterator start, const_iterator end)`
 returns a [slice](slice) of all the elements within the range [`start`,`end`) of a range container.
 
 #### `static slice<array<const_iterator> > sub(iterator start, iterator end)`
 returns a [slice](slice) of all the elements within the range [`start`,`end`) of a range container.
-
-#### `array<value_type> subcpy(int start, int end)`
-see above. This returns a copy instead of a [slice](slice).
-
-#### `array<value_type> subcpy(int start)`
-see above. This returns a copy instead of a [slice](slice).
-
-#### `array<value_type> subcpy()`
-see above. This returns a copy instead of a [slice](slice).
 
 #### `array<typename container::iterator> sample(container &c)`
 uses the values of the range container as indices into `c`. Returns another range container with the indexed value from `c`.
