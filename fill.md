@@ -75,7 +75,9 @@ slice<fill<value_type> > deref()
 ```
 wraps this fill with a [slice](slice). This is particularly useful if an algorithm gives you a container filled with iterators. You can convert it into a [slice](slice) with a single call to this function.
 
-`fill<int> idx()`
+```c++
+fill<int> idx()
+```
 If this container is filled with iterators, it returns the index of each iterator.
 
 ```c++
@@ -96,7 +98,9 @@ fill<value_type> subcpy()
 ```
 returns a [slice](slice) or copy of all the elements in this container.
 
-`static slice<range<const_iterator> > sub(const_iterator start, const_iterator end)`
+```c++
+static slice<range<const_iterator> > sub(const_iterator start, const_iterator end)
+```
 returns a [slice](slice) of all the elements within the range [`start`,`end`) of a fill container.
 
 ```c++
