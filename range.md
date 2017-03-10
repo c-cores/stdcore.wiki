@@ -118,10 +118,14 @@ fill<typename container::const_iterator> sample(const container &c)
 uses the values of the range container as indices into `c`. Returns another range container with the indexed value from `c`.
 
 ### Modifiers
-`void swap(range<value_type> &root)`
+```c++
+void swap(range<value_type> &root)
+```
 swaps the contents of this range container with another.
 
-`range<value_type> &operator=(const range<value_type> &root)`
+```c++
+range<value_type> &operator=(const range<value_type> &root)
+```
 sets the contents of this range container equal the contents of another.
 
 ## Non-Member Functions
