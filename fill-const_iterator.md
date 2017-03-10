@@ -26,82 +26,77 @@ Points to a location in a fill container.
 ## Member Functions
 
 ### Constructor
-Constructs a fill, initializing its contents depending on the constructor version used. There is no default constructor.
-#### `const_iterator()`
+`const_iterator()`
 The default constructor. `root` is set to `NULL` and `index` to `0`.
 
-#### `const_iterator(const fill<value_type> *root, int index)`
+`const_iterator(const fill<value_type> *root, int index)`
 This sets `root` and `index` directly. It's protected member that should only be used by the parent container.
 
 ### Utility
-Basic functions necessary for algorithm execution.
-#### `operator bool()`
-check's whether this iterator points to a valid position in the fill container.
+`operator bool()`
+checks whether this iterator points to a valid position in the fill container.
 
 ### Accessors
+`value_type operator*()`
+returns this iterator's value.
 
-#### `value_type operator*()`
-return's this iterator's value.
-
-#### `const value_type *operator->()`
+`const value_type *operator->()`
 The dot operator for this iterator's value.
 
-#### `const value_type *ptr()`
-return's a pointer to this iterator's value.
+`const value_type *ptr()`
+returns a pointer to this iterator's value.
 
-#### `value_type get()`
-return's this iterator's value.
+`value_type get()`
+returns this iterator's value.
 
-#### `const_iterator &ref()`
+`const_iterator &ref()`
 This is a placeholder function. It just returns the same iterator.
 
-#### `int idx()`
-return's `index`.
+`int idx()`
+returns `index`.
 
 ### Iteration
-
-#### `const_iterator &operator++()`
+`const_iterator &operator++()`
 Increments the iterator to the next `index` value.
 
-#### `const_iterator &operator--()`
+`const_iterator &operator--()`
 Decrements the iterator to the previous `index` value.
 
-#### `const_iterator &operator+=(int n)`
+`const_iterator &operator+=(int n)`
 Increments the iterator by `n`.
 
-#### `const_iterator &operator-=(int n)`
+`const_iterator &operator-=(int n)`
 Decrements the iterator by `n`.
 
-#### `const_iterator operator+(int n)`
+`const_iterator operator+(int n)`
 Returns the iterator `n` elements ahead of this one.
 
-#### `const_iterator operator-(int n)`
+`const_iterator operator-(int n)`
 Returns the iterator `n` elements behind this one.
 
 ### Comparison
 
-#### `bool operator==(const_iterator i)`
+`bool operator==(const_iterator i)`
 Checks equality between iterators.
 
-#### `bool operator!=(const_iterator i)`
+`bool operator!=(const_iterator i)`
 Checks inequality between iterators.
 
-#### `int operator-(const_iterator i)`
+`int operator-(const_iterator i)`
 Returns the number of elements between `i` and this iterator.
 
 ### Slicing
+```c++
+slice<range<const_iterator> > sub(int length)
+fill<value_type> subcpy(int length)
+```
+Returns a slice or copy starting at this iterator with length `length`.
 
-#### `slice<range<const_iterator> > sub(int length)`
-Returns a slice starting at this iterator with length `length`.
-
-#### `fill<value_type> subcpy(int length)`
-Returns a fill copy of length `length`.
-
-#### `slice<range<const_iterator> > sub()`
-Returns a slice from this iterator to the end of the container.
-
-#### `fill<value_type> subcpy()`
-Returns a fill copy from this iterator to the end of the container.
+```c++
+slice<range<const_iterator> > sub()
+fill<value_type> subcpy()
+```
+Returns a slice or copy from this iterator to the end of the container.
 
 ## Examples
 
