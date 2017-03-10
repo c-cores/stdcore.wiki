@@ -37,7 +37,6 @@ sets `count` and `value` directly.
 where `left` and `right` demarcate the bounds of another fill container. This sets `count` to `right-left` and `value` to the value pointed to by `left`.
 
 ### Utility
-Basic functions necessary for algorithm execution.
 `int size()`
 returns the value of `count`.
 
