@@ -10,6 +10,7 @@
     * [Slicing](#slicing)
     * [Modifiers](#modifiers)
 * [Non-Member Variables](#non-member-variables)
+    * [Modifiers](#modifiers)
     * [Comparison](#comparison)
 * [Examples](#examples)
 
