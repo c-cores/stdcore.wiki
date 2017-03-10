@@ -10,7 +10,7 @@
     * [Slicing](#slicing)
     * [Modifiers](#modifiers)
 * [Non-Member Variables](#non-member-variables)
-    * [Modifiers](#modifiers)
+    * [Arithmetic](#arithmetic)
     * [Comparison](#comparison)
 * [Examples](#examples)
 
@@ -271,7 +271,7 @@ array<value_type> &operator=(const array<value_type> &c)
 sets the contents of this container equal the contents of another.
 
 ## Non-Member Functions
-### Modifiers
+### Arithmetic
 ```c++
 array<value_type> &operator<<(array<value_type> &os, const container &c)
 array<value_type> &operator<<(array<value_type> &os, const value_type &v)
