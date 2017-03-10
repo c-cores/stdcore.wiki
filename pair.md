@@ -17,7 +17,6 @@ Contains two values of different types to facilitate comparison, search, and sor
 
 ## Member Functions
 ### Constructor
-Constructs a pair, initializing its contents depending on the constructor version used.
 `pair()`
 is the default constructor, calling the default constructors of `first` and `second`.
 
