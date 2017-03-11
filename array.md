@@ -54,6 +54,9 @@ array(typename container_type::const_iterator left, typename container_type::con
 copy the elements within the iterator range [left,right) into this array.
 
 ### Utility
+`static array<value_type> values(int n, ...)`
+initializes and returns an array given `n` values.
+
 `int size()`
 Returns `count`.
 
