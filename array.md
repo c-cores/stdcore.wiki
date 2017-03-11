@@ -140,7 +140,7 @@ array<value_type> subcpy()
 returns a [slice](slice) or copy of all the elements in this container.
 
 ```c++
-static slice<array<const_iterator> > sub(iterator start, iterator end)
+static slice<range<const_iterator> > sub(iterator start, iterator end)
 static slice<range<const_iterator> > sub(const_iterator start, const_iterator end)
 ```
 returns a [slice](slice) of all the elements within the range [`start`,`end`) of a range container.
