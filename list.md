@@ -48,8 +48,8 @@ Copy the contents of another container into this list.
 ```c++
 list(iterator left, iterator right)
 list(const_iterator left, const_iterator right)
-list(typename container::iterator left, typename container::iterator right)
-list(typename container::const_iterator left, typename container::const_iterator right)
+list(container::iterator left, container::iterator right)
+list(container::const_iterator left, container::const_iterator right)
 ```
 copy the elements within the iterator range [left,right) into this list.
 
@@ -146,76 +146,55 @@ static slice<range<const_iterator> > sub(const_iterator start, const_iterator en
 returns a [slice](slice) of all the elements within the range [`start`,`end`) of a range container.
 
 ```c++
-list<typename container::iterator> sample(container &c)
-list<typename container::const_iterator> sample(const container &c)
+list<container::iterator> sample(container &c)
+list<container::const_iterator> sample(const container &c)
 ```
 uses the values of the range container as indices into `c`. Returns another range container with the indexed value from `c`.
 
 ### Modifiers
 ```c++
-void alloc_front(unsigned int n = 1)
-void alloc_back(unsigned int n = 1)
-```
-This expands the array `n` elements into the pre-allocated `capacity` if there is enough, placing the new elements at the beginning or end of the array. Otherwise, it reallocates the array with some additional `capacity`.
-
-```c++
-void alloc_back_unsafe(unsigned int n = 1)
-```
-This assumes that there is enough `capacity` to expand the array size without reallocation. This is used internally.
-
-```c++
 static void drop(iterator start, iterator end)
 ```
-This deletes a range of array iterators from its parent container.
+This deletes a range of list iterators from its parent container.
 
 ```c++
 void drop(int start, int end)
 ```
-This deletes a range of elements from this array from `start` to `end`.
+This deletes a range of elements from this list from `start` to `end`.
 
 ```c++
 void drop_back(int n = 1)
 void drop_front(int n = 1)
 ```
-deletes `n` elements from the beginning or end of the array.
+deletes `n` elements from the beginning or end of the list.
 
 ```c++
-static array<value_type> pop(iterator start, iterator end)
+static list<value_type> pop(iterator start, iterator end)
 ```
-removes a range of elements from its parent array and places them in a new array which is then returned to the user.
+removes a range of elements from its parent list and places them in a new list which is then returned to the user. This is done in constant time with no memory allocations.
 
 ```c++
-array<value_type> pop(int start, int end)
+list<value_type> pop(int start, int end)
 ```
-removes a range of elements from this array and places them in a new array which is then returned to the user.
+removes a range of elements from this list and places them in a new list which is then returned to the user.
 
 ```c++
-array<value_type> pop_back(int n = 1)
-array<value_type> pop_front(int n = 1)
+list<value_type> pop_back(int n = 1)
+list<value_type> pop_front(int n = 1)
 ```
-removes `n` elements from the front or back of this array and places them in a new array which is then returned to the user.
+removes `n` elements from the front or back of this list and places them in a new list which is then returned to the user.
 
 ```c++
 void push_back(value_type v)
 void push_front(value_type v)
 ```
-place a new element on the front or back of the array, resizing the array if necessary. See `alloc_front()` and `alloc_back()`.
-
-```c++
-void push_back_unsafe(value_type v)
-```
-place a new element on the back of the array, assuming that there is enough space. See `alloc_back_unsafe()`.
+place a new element on the front or back of the list.
 
 ```c++
 void append_back(const container &c)
 void append_front(const container &c)
 ```
-place all of the elements in `c` on the front or back of the array, resizing the array if necessary.
-
-```c++
-void append_back_unsafe(const container &c)
-```
-place all of the elements in `c` on the back of the array assuming there is enough space. See `alloc_back_unsafe`.
+place all of the elements in `c` on the front or back of the list.
 
 ```c++
 static void replace(iterator start, iterator end, value_type v)
@@ -227,7 +206,7 @@ replace the elements in the range [start,end) in their parent container with eit
 void replace(int start, int end, value_type v)
 void replace(int start, int end, const container &c)
 ```
-replace the elements in the range [start,end) in this array with either the value `v` or all of the elements in the container `c`.
+replace the elements in the range [start,end) in this list with either the value `v` or all of the elements in the container `c`.
 
 ```c++
 void replace_back(int n, const value_type &v)
@@ -235,10 +214,10 @@ void replace_back(int n, const container &c)
 void replace_front(int n, const value_type &v)
 void replace_front(int n, const container &c)
 ```
-replace the first or last `n` elements of this array with either the value `v` or all of the elements in the container `c`.
+replace the first or last `n` elements of this list with either the value `v` or all of the elements in the container `c`.
 
 ```c++
-void swap(array<value_type> &arr)
+void swap(list<value_type> &lst)
 ```
 swaps the contents of this container with another.
 
@@ -248,42 +227,34 @@ void resize(int n, const value_type &v = value_type())
 resize the container to a `count` of `n` elements, adding elements of `v` on the back or deleting elements from the back if necessary.
 
 ```c++
-void reserve(int n)
-```
-ensure that the `capacity` of this array is at least `n` by allocating more memory if necessary.
-
-```c++
-void extend(int n)
-```
-add `n` to the current `capacity` by allocating more memory.
-
-```c++
 void clear()
-```
-clear all of the elements out of the array. The array stays allocated.
-
-```c++
 void release()
 ```
-clear all of the elements out of the array and de-allocate it.
+clear all of the elements out of the list.
 
 ```c++
-array<value_type> &operator=(const container &c)
-array<value_type> &operator=(const array<value_type> &c)
+list<value_type> &operator=(const container &c)
+list<value_type> &operator=(const list<value_type> &c)
 ```
 sets the contents of this container equal the contents of another.
+
+```c++
+end_item* get_item(iterator i)
+end_item* get_item(const_iterator i)
+```
+these are protected functions used by derived classes to access the underlying link structure.
 
 ## Non-Member Functions
 ### Arithmetic
 ```c++
-array<value_type> &operator<<(array<value_type> &os, const container &c)
-array<value_type> &operator<<(array<value_type> &os, const value_type &v)
+list<value_type> &operator<<(list<value_type> &os, const container &c)
+list<value_type> &operator<<(list<value_type> &os, const value_type &v)
 ```
-insert either the value `v` or all of the elements of the container `c` onto the end of the array.
+insert either the value `v` or all of the elements of the container `c` onto the end of the list.
 
 ```c++
-array<value_type> operator+(const array<value_type> &os, const container &c)
-array<value_type> operator+(const array<value_type> &os, const value_type &v)
+list<value_type> operator+(const list<value_type> &os, const container &c)
+list<value_type> operator+(const list<value_type> &os, const value_type &v)
 ```
 combine the elements of two containers and return the result. This doesn't affect either container.
 
@@ -296,52 +267,52 @@ bool operator>(array<value_type1> a1, array<value_type2> a2)
 bool operator<=(array<value_type1> a1, array<value_type2> a2)
 bool operator>=(array<value_type1> a1, array<value_type2> a2)
 ```
-Compares two arrays by comparing each element from the beginning until a difference is found.
+Compares two lists by comparing each element from the beginning until a difference is found.
 
 ```c++
-bool operator==(array<value_type1> a1, core::slice<container2> a2)
-bool operator!=(array<value_type1> a1, core::slice<container2> a2)
-bool operator<(array<value_type1> a1, core::slice<container2> a2)
-bool operator>(array<value_type1> a1, core::slice<container2> a2)
-bool operator<=(array<value_type1> a1, core::slice<container2> a2)
-bool operator>=(array<value_type1> a1, core::slice<container2> a2)
-bool operator==(core::slice<container1> a1, array<value_type2> a2)
-bool operator!=(core::slice<container1> a1, array<value_type2> a2)
-bool operator<(core::slice<container1> a1, array<value_type2> a2)
-bool operator>(core::slice<container1> a1, array<value_type2> a2)
-bool operator<=(core::slice<container1> a1, array<value_type2> a2)
-bool operator>=(core::slice<container1> a1, array<value_type2> a2)
+bool operator==(list<value_type1> a1, core::slice<container2> a2)
+bool operator!=(list<value_type1> a1, core::slice<container2> a2)
+bool operator<(list<value_type1> a1, core::slice<container2> a2)
+bool operator>(list<value_type1> a1, core::slice<container2> a2)
+bool operator<=(list<value_type1> a1, core::slice<container2> a2)
+bool operator>=(list<value_type1> a1, core::slice<container2> a2)
+bool operator==(core::slice<container1> a1, list<value_type2> a2)
+bool operator!=(core::slice<container1> a1, list<value_type2> a2)
+bool operator<(core::slice<container1> a1, list<value_type2> a2)
+bool operator>(core::slice<container1> a1, list<value_type2> a2)
+bool operator<=(core::slice<container1> a1, list<value_type2> a2)
+bool operator>=(core::slice<container1> a1, list<value_type2> a2)
 ```
-Compares an array to a generic slice by comparing each element from the beginning until a difference is found.
+Compares an list to a generic slice by comparing each element from the beginning until a difference is found.
 
 ```c++
-bool operator==(array<value_type1> a1, range<value_type2> a2)
-bool operator!=(array<value_type1> a1, range<value_type2> a2)
-bool operator<(array<value_type1> a1, range<value_type2> a2)
-bool operator>(array<value_type1> a1, range<value_type2> a2)
-bool operator<=(array<value_type1> a1, range<value_type2> a2)
-bool operator>=(array<value_type1> a1, range<value_type2> a2)
-bool operator==(range<value_type1> a1, array<value_type2> a2)
-bool operator!=(range<value_type1> a1, array<value_type2> a2)
-bool operator<(range<value_type1> a1, array<value_type2> a2)
-bool operator>(range<value_type1> a1, array<value_type2> a2)
-bool operator<=(range<value_type1> a1, array<value_type2> a2)
-bool operator>=(range<value_type1> a1, array<value_type2> a2)
+bool operator==(list<value_type1> a1, range<value_type2> a2)
+bool operator!=(list<value_type1> a1, range<value_type2> a2)
+bool operator<(list<value_type1> a1, range<value_type2> a2)
+bool operator>(list<value_type1> a1, range<value_type2> a2)
+bool operator<=(list<value_type1> a1, range<value_type2> a2)
+bool operator>=(list<value_type1> a1, range<value_type2> a2)
+bool operator==(range<value_type1> a1, list<value_type2> a2)
+bool operator!=(range<value_type1> a1, list<value_type2> a2)
+bool operator<(range<value_type1> a1, list<value_type2> a2)
+bool operator>(range<value_type1> a1, list<value_type2> a2)
+bool operator<=(range<value_type1> a1, list<value_type2> a2)
+bool operator>=(range<value_type1> a1, list<value_type2> a2)
 ```
-Compares an array to a range by comparing each element from the beginning until a difference is found.
+Compares an list to a range by comparing each element from the beginning until a difference is found.
 
 ## Examples
 
 ```c++
 #include <std/ascii_stream.h>
-#include <std/array.h>
+#include <std/list.h>
 
 using namespace core;
 
 int main()
 {
-    array<int> arr = range<int>(0, 10);
-    cout << arr << endl;
+    list<int> lst = range<int>(0, 10);
+    cout << lst << endl;
     return 0;
 }
 ```
