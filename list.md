@@ -55,7 +55,7 @@ copy the elements within the iterator range [left,right) into this list.
 
 ### Utility
 `static list<value_type> values(int n, ...)`
-initializes and returns a list with the given values.
+initializes and returns a list given `n` values.
 
 `int size()`
 Returns the size by traversing the list and counting up the elements. If you need a constant-time size function, you should use an [index_list](index_list) instead.
@@ -89,7 +89,7 @@ returns an iterator to one before the first element.
 iterator at(int i)
 const_iterator at(int i) const
 ```
-returns an iterator to the `i`th element.
+returns an iterator to the `i`th element. This is done by traversal in `O(i)` time so should be used sparingly.
 
 ### Accessors
 `value_type &front()`
@@ -99,55 +99,55 @@ Returns the value of the first element.
 Returns the value of the last element.
 
 `value_type &get(int i)`
-Returns the value of the `i`th element.
+Returns the value of the `i`th element. This is done by traversal in `O(i)` time so should be used sparingly.
 
 `value_type *ptr(int i)`
-Returns a pointer to the `i`th element.
+Returns a pointer to the `i`th element. This is done by traversal in `O(i)` time so should be used sparingly.
 
 `value_type &operator[](int i)`
-Returns the value of the `i`th element.
+Returns the value of the `i`th element. This is done by traversal in `O(i)` time so should be used sparingly
 
 ### Slicing
 ```c++
-slice<array<value_type> > deref()
+slice<list<value_type> > deref()
 ```
-wraps this array with a [slice](slice). This is particularly useful if an algorithm gives you a container filled with iterators. You can convert it into a [slice](slice) with a single call to this function.
+wraps this list with a [slice](slice). This is particularly useful if an algorithm gives you a container filled with iterators. You can convert it into a [slice](slice) with a single call to this function.
 
 ```c++
-array<int> idx()
+list<int> idx()
 ```
 If this container is filled with iterators, it returns the index of each iterator.
 
 ```c++
 slice<range<iterator> > sub(int start, int end)
 slice<range<const_iterator> > sub(int start, int end) const
-array<value_type> subcpy(int start, int end) const
+list<value_type> subcpy(int start, int end) const
 ```
 returns a [slice](slice) or copy of the elements within the range [`start`,`end`).
 
 ```c++
 slice<range<iterator> > sub(int start)
 slice<range<const_iterator> > sub(int start) const
-array<value_type> subcpy(int start) const
+list<value_type> subcpy(int start) const
 ```
 returns a [slice](slice) or copy of this container of the elements after `start`.
 
 ```c++
 slice<range<iterator> > sub()
 slice<range<const_iterator> > sub() const
-array<value_type> subcpy()
+list<value_type> subcpy()
 ```
 returns a [slice](slice) or copy of all the elements in this container.
 
 ```c++
-static slice<array<const_iterator> > sub(iterator start, iterator end)
+static slice<range<const_iterator> > sub(iterator start, iterator end)
 static slice<range<const_iterator> > sub(const_iterator start, const_iterator end)
 ```
 returns a [slice](slice) of all the elements within the range [`start`,`end`) of a range container.
 
 ```c++
-array<typename container::iterator> sample(container &c)
-array<typename container::const_iterator> sample(const container &c)
+list<typename container::iterator> sample(container &c)
+list<typename container::const_iterator> sample(const container &c)
 ```
 uses the values of the range container as indices into `c`. Returns another range container with the indexed value from `c`.
 
