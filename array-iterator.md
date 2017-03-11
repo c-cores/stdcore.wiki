@@ -13,7 +13,8 @@
 * [Examples](#examples)
 
 ***
-`struct iterator`
+[array](array)
+    `struct iterator`
 
 Points to a location in an array container.
 
