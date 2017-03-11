@@ -12,7 +12,8 @@
 * [Examples](#examples)
 
 ***
-`struct const_iterator`
+[sparse_range](sparse_range)
+* `struct const_iterator`
 
 Points to a location in a range container.
 
