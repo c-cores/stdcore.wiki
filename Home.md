@@ -1,44 +1,43 @@
 ### Simple Containers
-* [pair](pair)
-* [implier](implier)
-* [fill](fill)
+* [pair](pair) is a basic structure for quickly grouping values together.
+* [implier](implier) is a key-value pair that enables mapped value containers.
+* [fill](fill) contains N duplicates of one value
     * [fill::const_iterator](fill-const_iterator)
-* [range](range)
+* [range](range) contains a set of consecutive values
     * [range::const_iterator](range-const_iterator)
-* [sparse_range](sparse_range)
+* [sparse_range](sparse_range) contains a set of consecutive values separated by a certain step size.
     * [sparse_range::const_iterator](sparse_range-const_iterator)
 
 ### Standard Containers
-* [array](array)
+* [array](array) implements a dynamically allocated array.
     * [array::iterator](array-iterator)
     * [array::const_iterator](array-const_iterator)
-* [list](list)
+* [list](list) implements a doubly linked list.
     * [list::end_item](list-end_item)
     * [list::item](list-item)
     * [list::iterator](list-iterator)
     * [list::const_iterator](list-const_iterator)
-* [index_list](index_list)
+* [index_list](index_list) implements a doubly linked list with indexed elements.
     * [index_list::end_item](index_list-end_item)
     * [index_list::item](index_list-item)
     * [index_list::iterator](index_list-iterator)
     * [index_list::const_iterator](index_list-const_iterator)
-* [map](map)
-* [hash_set](hash_set)
-* [hash_map](hash_map)
+* [map](map) uses a linked list of impliers with binary search.
+* [hash_set](hash_set) uses a list of pairs with the hash and the value.
+* [hash_map](hash_map) uses a list of impliers.
 
 ### Specialized Containers
-* [slice](slice)
-* [string](string)
-* [bits](bits)
-* [graph](graph)
+* [slice](slice) provides a way to operate on sections of another container.
+* [string](string) specialized container for dealing with text.
+* [bits](bits) specialized container for dealing with arbitrary binary strings.
+* [graph](graph) implements a basic graph with unlabeled directed arcs.
 
 ### Input/Output
-* [file](file)
-* [ascii_stream](ascii_stream)
-* [binary_stream](binary_stream)
-* [stream_flush](stream_flush)
+* [file](file) wrapper of c FILE.
+* [ascii_stream](ascii_stream) buffered stream for text output.
+* [binary_stream](binary_stream) buffered stream for binary output.
 
 ### Algorithm
-* [algorithm](algorithm)
-* [sort](sort)
-* [search](search)
+* [algorithm](algorithm) basic algorithms and arithmetic on containers.
+* [sort](sort) sorting algorithms for containers.
+* [search](search) searching algorithms for containers.
