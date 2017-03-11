@@ -12,7 +12,8 @@
 * [Examples](#examples)
 
 ***
-`struct const_iterator`
+[fill](fill)
+* `struct const_iterator`
 
 Points to a location in a fill container.
 
