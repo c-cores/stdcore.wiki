@@ -14,7 +14,7 @@
 
 ***
 [array](array)
-    `struct iterator`
+* `struct iterator`
 
 Points to a location in an array container.
 
