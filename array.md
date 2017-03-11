@@ -40,7 +40,7 @@ The default constructor, initializes `data` to `NULL`, `count` to `0` and `capac
 
 ```c++
 array(const value_type &value)
-array(const container_type &store)
+array(const container &store)
 array(const array<value_type> &store)
 ```
 Copy the contents of another container into this array.
@@ -48,8 +48,8 @@ Copy the contents of another container into this array.
 ```c++
 array(iterator left, iterator right)
 array(const_iterator left, const_iterator right)
-array(typename container_type::iterator left, typename container_type::iterator right)
-array(typename container_type::const_iterator left, typename container_type::const_iterator right)
+array(container::iterator left, container::iterator right)
+array(container::const_iterator left, container::const_iterator right)
 ```
 copy the elements within the iterator range [left,right) into this array.
 
@@ -146,8 +146,8 @@ static slice<range<const_iterator> > sub(const_iterator start, const_iterator en
 returns a [slice](slice) of all the elements within the range [`start`,`end`) of a range container.
 
 ```c++
-array<typename container::iterator> sample(container &c)
-array<typename container::const_iterator> sample(const container &c)
+array<container::iterator> sample(container &c)
+array<container::const_iterator> sample(const container &c)
 ```
 uses the values of the range container as indices into `c`. Returns another range container with the indexed value from `c`.
 
