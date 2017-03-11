@@ -1,7 +1,4 @@
-Welcome to the Standard Core. This is a library for standard containers and their associated algorithms.
-
-# Page Index
-## Simple Containers
+### Simple Containers
 * [pair](pair)
 * [implier](implier)
 * [fill](fill)
@@ -11,7 +8,7 @@ Welcome to the Standard Core. This is a library for standard containers and thei
 * [sparse_range](sparse_range)
     * [sparse_range::const_iterator](sparse_range-const_iterator)
 
-## Standard Containers
+### Standard Containers
 * [array](array)
     * [array::iterator](array-iterator)
     * [array::const_iterator](array-const_iterator)
@@ -29,19 +26,19 @@ Welcome to the Standard Core. This is a library for standard containers and thei
 * [hash_set](hash_set)
 * [hash_map](hash_map)
 
-## Specialized Containers
+### Specialized Containers
 * [slice](slice)
 * [string](string)
 * [bits](bits)
 * [graph](graph)
 
-## Input/Output
+### Input/Output
 * [file](file)
 * [ascii_stream](ascii_stream)
 * [binary_stream](binary_stream)
 * [stream_flush](stream_flush)
 
-## Algorithm
+### Algorithm
 * [algorithm](algorithm)
 * [sort](sort)
 * [search](search)
