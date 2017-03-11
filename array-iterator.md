@@ -173,16 +173,23 @@ using namespace core;
 
 int main()
 {
-    sparse_range<int> f(3, 15, 3);
-    for (sparse_range<int>::iterator i = f.begin(); i != f.end(); i++)
+    array<int> arr = array<int>::values(8, 9, 2, 4, 6, 4, 2, 8, 7);
+    for (array<int>::iterator i = arr.begin(); i != arr.end(); i++)
         cout << i.idx() << ": " << *i << endl;
+    arr.at(3).drop(3);
+    cout << arr << endl;
     return 0;
 }
 ```
 
 ```
-0: 3
-1: 6
-2: 9
-3: 12
+0: 9
+1: 2
+2: 4
+3: 6
+4: 4
+5: 2
+6: 8
+7: 7
+{9, 2, 4, 8, 7}
 ```
