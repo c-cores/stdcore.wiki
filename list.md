@@ -260,12 +260,12 @@ combine the elements of two containers and return the result. This doesn't affec
 
 ### Comparison
 ```c++
-bool operator==(array<value_type1> a1, array<value_type2> a2)
-bool operator!=(array<value_type1> a1, array<value_type2> a2)
-bool operator<(array<value_type1> a1, array<value_type2> a2)
-bool operator>(array<value_type1> a1, array<value_type2> a2)
-bool operator<=(array<value_type1> a1, array<value_type2> a2)
-bool operator>=(array<value_type1> a1, array<value_type2> a2)
+bool operator==(list<value_type1> a1, list<value_type2> a2)
+bool operator!=(list<value_type1> a1, list<value_type2> a2)
+bool operator<(list<value_type1> a1, list<value_type2> a2)
+bool operator>(list<value_type1> a1, list<value_type2> a2)
+bool operator<=(list<value_type1> a1, list<value_type2> a2)
+bool operator>=(list<value_type1> a1, list<value_type2> a2)
 ```
 Compares two lists by comparing each element from the beginning until a difference is found.
 
