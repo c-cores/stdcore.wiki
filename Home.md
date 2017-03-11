@@ -1,9 +1,9 @@
 ### Simple Containers
 * [pair](pair) is a basic structure for quickly grouping values together.
 * [implier](implier) is a key-value pair that enables mapped value containers.
-* [fill](fill) contains N duplicates of one value
+* [fill](fill) contains N duplicates of one value.
     * [fill::const_iterator](fill-const_iterator)
-* [range](range) contains a set of consecutive values
+* [range](range) contains a set of consecutive values.
     * [range::const_iterator](range-const_iterator)
 * [sparse_range](sparse_range) contains a set of consecutive values separated by a certain step size.
     * [sparse_range::const_iterator](sparse_range-const_iterator)
