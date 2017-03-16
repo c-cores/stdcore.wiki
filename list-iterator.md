@@ -144,8 +144,7 @@ Places all of the elements in `c` into the list before the element pointed at by
 void replace(int n, value_type v)
 void replace(int n, const container &c)
 ```
-If `n` is positive, this replaces the elements in the range `[this, this+n)`
-replace the elements in the range [this, this+n) with the value `v` or the elements in `c`.
+If `n` is positive, this replaces the elements in the range `[this, this+n)` with the value `v` or all of the elements in the container `c`. This iterator is left pointing at the element that was at `this+n`. If `n` is negative, this replaces the elements in the range `[this-n, this)` with the value `v` or all of the elements in the container `c`. This iterator is left unchanged, pointing at `this`.
 
 ```c++
 void swap(iterator_type i)
@@ -161,17 +160,17 @@ set the index of this iterator equal to the index of another.
 
 ```c++
 #include <std/ascii_stream.h>
-#include <std/array.h>
+#include <std/list.h>
 
 using namespace core;
 
 int main()
 {
-    array<int> arr = array<int>::values(8, 9, 2, 4, 6, 4, 2, 8, 7);
-    for (array<int>::iterator i = arr.begin(); i != arr.end(); i++)
+    list<int> lst = list<int>::values(8, 9, 2, 4, 6, 4, 2, 8, 7);
+    for (list<int>::iterator i = lst.begin(); i != lst.end(); i++)
         cout << i.idx() << ": " << *i << endl;
-    arr.at(3).drop(3);
-    cout << arr << endl;
+    lst.at(3).drop(3);
+    cout << lst << endl;
     return 0;
 }
 ```
