@@ -6,7 +6,7 @@
 
 ***
 [list](list)
-* `struct item` : [end_item](list end_item)
+* `struct item` : [end_item](list-end_item)
 
 A node which contains an element in the linked list.
 
