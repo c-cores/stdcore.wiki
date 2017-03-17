@@ -3,7 +3,7 @@
 * [Member Variables](#member-variables)
 * [Member Functions](#member-functions)
     * [Constructor](#constructor)
-* [Non-Member Variables](#non-member-variables)
+* [Non-Member Functions](#non-member-functions)
     * [Comparison](#comparison)
 
 ***
