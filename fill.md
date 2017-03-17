@@ -9,7 +9,7 @@
     * [Accessors](#accessors)
     * [Slicing](#slicing)
     * [Modifiers](#modifiers)
-* [Non-Member Variables](#non-member-variables)
+* [Non-Member Functions](#non-member-functions)
     * [Comparison](#comparison)
 * [Examples](#examples)
 
