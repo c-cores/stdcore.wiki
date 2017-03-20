@@ -23,16 +23,16 @@ struct hash_set : <a href="list">list</a>&lt;<a href="pair">pair</a>&lt;int, key
 This structure implements hash set. It uses a linked list of keys bucketed using a dynamic array of list iterators.
 
 ## Member Types
-* <code>typedef <a href="list">list</a>&lt;<a href="pair">pair</a>&lt;int, key_type&gt; &gt; super</code>
-* <code>typedef key_type</code> type allows generic wrappers can access this containers `key_type`
-* <code>hash_set::<a href="hash_set-iterator">iterator</a></code>
-* <code>hash_set::<a href="hash_set-const_iterator">const_iterator</a></code>
+* <code>typedef <a href="list">list</a>&lt;<a href="pair">pair</a>&lt;int, key_type&gt; &gt; super</code>  allows generic wrappers to access this container's inherited class type.
+* <code>typedef key_type type</code> allows generic wrappers to access this container's `key_type`
+* <code>hash_set::<a href="hash_set-iterator">iterator</a></code> allows you to step through the elements in this set in hash value order.
+* <code>hash_set::<a href="hash_set-const_iterator">const_iterator</a></code> allows you to step through the elements in this set in hash value order.
 
 ## Member Variables
-* <code><a href="array">array</a>&lt;<a href="#member-types">super</a>::<a href="list-iterator">iterator</a>&gt; buckets</code>
-* <code>uint32_t salt</code>
-* <code>int shift</code>
-* <code>int count</code>
+* <code><a href="array">array</a>&lt;<a href="#member-types">super</a>::<a href="list-iterator">iterator</a>&gt; buckets</code> keeps track of the locations of each bucket in the list.
+* <code>uint32_t salt</code> is a random value added onto each hash to increase hashing security for sensitive applications.
+* <code>int shift</code> represents the number of bits to shift the hash value down to get a bucket index.
+* <code>int count</code> keeps track of the number of elements in this set.
 
 ## Member Functions
 
