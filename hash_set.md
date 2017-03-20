@@ -16,14 +16,14 @@
 
 ***
 <pre>
-template &lt;class key_type, uint32_t (*hash_func)(const char *,int,uint32_t) = murmur3_32&gt;
+template &lt;class key_type, uint32_t (*hash_func)(const char *,int,uint32_t)&gt;
 struct hash_set : <a href="list">list</a>&lt;<a href="pair">pair</a>&lt;int, key_type&gt; &gt;
 </pre>
 
 This structure implements hash set. It uses a linked list of keys bucketed using a dynamic array of list iterators.
 
 ## Member Types
-* **typedef [list](list)<[pair](pair)<int, key_type> > super**
+* <code>typedef <a href="list">list</a>&lt;<a href="pair">pair</a>&lt;int, key_type&gt; &gt; super</code>
 * **typedef key_type** type allows generic wrappers can access this containers `key_type`
 * **[hash_set::iterator](hash_set-iterator)**
 * **[hash_set::const_iterator](hash_set-const_iterator)**
