@@ -7,12 +7,7 @@
     * [Utility](#utility)
     * [Iterators](#iterators)
     * [Accessors](#accessors)
-    * [Slicing](#slicing)
     * [Modifiers](#modifiers)
-* [Non-Member Functions](#non-member-functions)
-    * [Arithmetic](#arithmetic)
-    * [Comparison](#comparison)
-* [Examples](#examples)
 
 ***
 <pre>
@@ -98,35 +93,21 @@ Returns the value of the `i`th element.
 ```c++
 iterator insert(const key_type &key)
 ```
+This places the given key into the hash set. It calculates the hash using `hash_func`, then uses the hash to look up the associated bucket. It then places the key into the list within the bucket range in sorted order with respect to the hash. This also increases the number of buckets if necessary, re-bucketing the keys.
 
 ```c++
 iterator find(const key_type &key)
+const_iterator find(const key_type &key)
 ```
-
-```c++
-const_iterator find(const key_type &key) const
-```
+This looks for a particular key in the set using a hash computed using `hash_func`.
 
 ```c++
 int count_all(const key_type &key)
 ```
+Computes the number of elements in this set equal to `key`.
 
 ```c++
 bool contains(const key_type &key)
 ```
+Checks to see if an element of `key` can be found in this set.
 
-## Examples
-
-```c++
-#include <std/ascii_stream.h>
-#include <std/hash_set.h>
-
-using namespace core;
-
-int main()
-{
-    array<int> arr = range<int>(0, 10);
-    cout << arr << endl;
-    return 0;
-}
-```
