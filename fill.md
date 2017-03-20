@@ -21,7 +21,7 @@ Stores a counted number of duplicate elements.
 ## Member Types
 * `typedef value_type type` so that generic wrappers can access this containers `value_type`
 * `typedef const_iterator iterator` so that algorithms dependent upon iterator work.
-* [fill::const_iterator](fill-const_iterator)
+* <code>fill::<a href="fill-const_iterator>const_iterator</a></code>
 
 ## Member Variables
 * `value_type value` represents the value of all of the elements stored.
@@ -70,8 +70,8 @@ returns `value`.
 returns `value`.
 
 ### Slicing
-```c++
-slice<fill<value_type> > deref()
+<pre>
+<a href="slice">slice</a>&lt;fill&lt;value_type&gt; &gt; deref()
 ```
 wraps this fill with a [slice](slice). This is particularly useful if an algorithm gives you a container filled with iterators. You can convert it into a [slice](slice) with a single call to this function.
 
