@@ -1,0 +1,130 @@
+[std/hash_set.h](https://github.com/nbingham1/stdcore/blob/master/std/hash_set.h)
+
+* [Member Types](#member-types)
+* [Member Variables](#member-variables)
+* [Member Functions](#member-functions)
+    * [Constructor](#constructor)
+    * [Utility](#utility)
+    * [Iterators](#iterators)
+    * [Accessors](#accessors)
+    * [Slicing](#slicing)
+    * [Modifiers](#modifiers)
+* [Non-Member Functions](#non-member-functions)
+    * [Arithmetic](#arithmetic)
+    * [Comparison](#comparison)
+* [Examples](#examples)
+
+***
+'template <class key_type, uint32_t (*hash_func)(const char *,int,uint32_t) = murmur3_32>'
+struct hash_set : [list](list)<[pair](pair)<int, key_type> >
+
+This structure implements hash set. It uses a linked list of keys bucketed using a dynamic array of list iterators.
+
+## Member Types
+* **typedef [list](list)<[pair](pair)<int, key_type> > super** 
+* **typedef key_type** type allows generic wrappers can access this containers `key_type`
+* **[hash_set::iterator](hash_set-iterator)**
+* **[hash_set::const_iterator](hash_set-const_iterator)**
+
+## Member Variables
+* **[array](array)<[super::iterator](list-iterator)> buckets**
+* **uint32_t salt**
+* **int shift**
+* **int count**
+
+## Member Functions
+
+### Constructor
+
+```c++
+hash_set()
+```
+The default constructor, initializes `buckets` to a size of `16` elements pointing to `begin()`, producing a `shift` of `28` bits. `count` is initialized to `0` and `salt` is given a random value using `rand()`. 
+
+### Utility
+`int size()`
+Returns `count`.
+
+### Iterators
+```c++
+iterator begin()
+const_iterator begin() const
+```
+Returns an iterator to the first element.
+
+```c++
+iterator end()
+const_iterator end() const
+```
+returns an iterator to one after the last element.
+
+```c++
+iterator rbegin()
+const_iterator rbegin() const
+```
+returns an iterator to the last element.
+
+```c++
+iterator rend()
+const_iterator rend() const
+```
+returns an iterator to one before the first element.
+
+```c++
+iterator at(int i)
+const_iterator at(int i) const
+```
+returns an iterator to the `i`th element.
+
+### Accessors
+`value_type &front()`
+Returns the value of the first element.
+
+`value_type &back()`
+Returns the value of the last element.
+
+`value_type &get(int i)`
+Returns the value of the `i`th element.
+
+`value_type *ptr(int i)`
+Returns a pointer to the `i`th element.
+
+`value_type &operator[](int i)`
+Returns the value of the `i`th element.
+
+### Modifiers
+```c++
+iterator insert(const key_type &key)
+```
+
+```c++
+iterator find(const key_type &key)
+```
+
+```c++
+const_iterator find(const key_type &key) const
+```
+
+```c++
+int count_all(const key_type &key)
+```
+
+```c++
+bool contains(const key_type &key)
+```
+
+## Examples
+
+```c++
+#include <std/ascii_stream.h>
+#include <std/hash_set.h>
+
+using namespace core;
+
+int main()
+{
+    array<int> arr = range<int>(0, 10);
+    cout << arr << endl;
+    return 0;
+}
+```
