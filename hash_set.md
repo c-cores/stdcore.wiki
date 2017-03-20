@@ -15,10 +15,10 @@
 * [Examples](#examples)
 
 ***
-<code>
+<pre>
 template <class key_type, uint32_t (*hash_func)(const char *,int,uint32_t) = murmur3_32>
-struct hash_set : [list](list)<[pair](pair)<int, key_type> >
-</code>
+struct hash_set : <a href="list">list</a><<a href="pair">pair</a><int, key_type> >
+</pre>
 
 This structure implements hash set. It uses a linked list of keys bucketed using a dynamic array of list iterators.
 
