@@ -29,7 +29,7 @@ This structure implements hash set. It uses a linked list of keys bucketed using
 * <code>hash_set::<a href="hash_set-const_iterator>const_iterator</a></code>
 
 ## Member Variables
-* <code><a href="array">array</a>&lt;<a href="list">super</a>::<a href="list-iterator">iterator</a>&gt; buckets</code>
+* <code><a href="array">array</a>&lt;<a href="#member-types">super</a>::<a href="list-iterator">iterator</a>&gt; buckets</code>
 * <code>uint32_t salt</code>
 * <code>int shift</code>
 * <code>int count</code>
