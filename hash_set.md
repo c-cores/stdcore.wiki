@@ -24,8 +24,8 @@ This structure implements hash set. It uses a linked list of keys bucketed using
 
 ## Member Types
 * <code>typedef <a href="list">list</a>&lt;<a href="pair">pair</a>&lt;int, key_type&gt; &gt; super</code>
-* **typedef key_type** type allows generic wrappers can access this containers `key_type`
-* **[hash_set::iterator](hash_set-iterator)**
+* <code>typedef key_type</code> type allows generic wrappers can access this containers `key_type`
+* <code><a href="hash_set-iterator">hash_set::iterator</a></code>
 * **[hash_set::const_iterator](hash_set-const_iterator)**
 
 ## Member Variables
