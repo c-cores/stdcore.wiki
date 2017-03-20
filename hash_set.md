@@ -25,14 +25,14 @@ This structure implements hash set. It uses a linked list of keys bucketed using
 ## Member Types
 * <code>typedef <a href="list">list</a>&lt;<a href="pair">pair</a>&lt;int, key_type&gt; &gt; super</code>
 * <code>typedef key_type</code> type allows generic wrappers can access this containers `key_type`
-* <code><a href="hash_set-iterator">hash_set::iterator</a></code>
-* **[hash_set::const_iterator](hash_set-const_iterator)**
+* <code>hash_set::<a href="hash_set-iterator">iterator</a></code>
+* <code>hash_set::<a href="hash_set-const_iterator>const_iterator</a></code>
 
 ## Member Variables
-* **[array](array)<[super::iterator](list-iterator)> buckets**
-* **uint32_t salt**
-* **int shift**
-* **int count**
+* <code><a href="array">array</a>&lt;<a href="list">super</a>::<a href="list-iterator">iterator&gt; buckets</code>
+* <code>uint32_t salt</code>
+* <code>int shift</code>
+* <code>int count</code>
 
 ## Member Functions
 
