@@ -72,7 +72,7 @@ returns `value`.
 ### Slicing
 <pre>
 <a href="slice">slice</a>&lt;fill&lt;value_type&gt; &gt; deref()
-```
+</pre>
 wraps this fill with a [slice](slice). This is particularly useful if an algorithm gives you a container filled with iterators. You can convert it into a [slice](slice) with a single call to this function.
 
 ```c++
