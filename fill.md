@@ -80,10 +80,10 @@ fill<int> idx()
 ```
 If this container is filled with iterators, it returns the index of each iterator.
 
-```c++
-slice<range<iterator> > sub(int start, int end)
-fill<value_type> subcpy(int start, int end)
-```
+<pre>
+<a href="slice">slice</a>&lt;<a href="range">range</a>&lt;<a href="fill-iterator">iterator</a>&gt; &gt; sub(int start, int end)
+fill&lt;value_type&gt; subcpy(int start, int end)
+</pre>
 returns a [slice](slice) or copy of the elements within the range [`start`,`end`).
 
 ```c++
