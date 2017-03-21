@@ -19,13 +19,13 @@
 Stores a counted number of duplicate elements.
 
 ## Member Types
-* `typedef value_type type` so that generic wrappers can access this containers `value_type`
-* `typedef const_iterator iterator` so that algorithms dependent upon iterator work.
-* <code>fill::<a href="fill-const_iterator>const_iterator</a></code>
+* <code>typedef value_type type</code> so that generic wrappers can access this containers `value_type`
+* <code>typedef const_iterator iterator</code> so that algorithms dependent upon iterator work.
+* <code>fill::<a href="fill-const_iterator">const_iterator</a></code>
 
 ## Member Variables
-* `value_type value` represents the value of all of the elements stored.
-* `int count` represents the number of elements this container stores.
+* <code>value_type value</code> represents the value of all of the elements stored.
+* <code>int count</code> represents the number of elements this container stores.
 
 ## Member Functions
 
