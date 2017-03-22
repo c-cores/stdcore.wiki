@@ -67,6 +67,12 @@ This is a placeholder function. It just returns the same iterator.
 `int idx()`
 returns the current index of this iterator by iterating from the beginning of the list to this iterator and counting.
 
+`int hash()`
+returns the hash used to bucket this key.
+
+`int bucket()`
+returns the bucket number of this key.
+
 ### Iteration
 
 `iterator &operator++()`
