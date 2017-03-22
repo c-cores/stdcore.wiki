@@ -24,6 +24,8 @@
     * [index_list::const_iterator](index_list-const_iterator)
 * [map](map) uses a linked list of impliers with binary search.
 * [hash_set](hash_set) uses a list of values indexed by an array of iterators.
+    * [hash_set::iterator](hash_set-iterator)
+    * [hash_set::const_iterator](hash_set-const_iterator)
 * [hash_map](hash_map) uses a hash_set of impliers.
 
 ### Specialized Containers
