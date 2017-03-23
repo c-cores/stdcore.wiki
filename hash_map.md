@@ -43,17 +43,20 @@ checks to see if this map contains an implier with the given `key`
 
 ```c++
 #include <std/ascii_stream.h>
-#include <std/map.h>
+#include <std/hash_map.h>
 
 using namespace core;
 
 int main()
 {
-    map<int, int> m;
+    hash_map<int, int> m;
     m.insert(5, 3);
     m.insert(3, 10);
     m.insert(8, 2);
     cout << m << endl;
     return 0;
 }
+```
+```
+{5: 3, 3: 10, 8: 2}
 ```
