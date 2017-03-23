@@ -15,7 +15,10 @@
 * [Examples](#examples)
 
 ***
-`template <class value_type> struct array`
+<pre>
+template &lt;class value_type&gt;
+struct array
+</pre>
 
 This structure implements dynamic array.
 
