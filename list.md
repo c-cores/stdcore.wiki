@@ -15,16 +15,19 @@
 * [Examples](#examples)
 
 ***
-`template <class value_type> struct list`
+<pre>
+template &lt;class value_type&gt;
+struct list
+</pre>
 
 This structure implements doubly linked list.
 
 ## Member Types
 * `typedef value_type type` so that generic wrappers can access this containers `value_type`
-* [list::end_item](list-end_item)
-* [list::item](list-item)
-* [list::iterator](list-iterator)
-* [list::const_iterator](list-const_iterator)
+* <code>list::<a href="list-end_item">end_item</a></code>
+* <code>list::<a href="list-item">item</a></code>
+* <code>list::<a href="list-iterator">iterator</a></code>
+* <code>list::<a href="list-const_iterator">const_iterator</a></code>
 
 ## Member Variables
 * `end_item left, right` defines the bounds of this linked list.
