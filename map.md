@@ -4,13 +4,14 @@
 * [Examples](#examples)
 
 ***
-`template <class ktype, class vtype> struct map` : [list](list)<[implier](implier)<ktype, vtype> >
+<pre>
+template &lt;class ktype, class vtype&gt;
+struct map : <a href="list">list</a>&lt;<a href="implier">implier</a>&lt;ktype, vtype&gt; &gt;
+</pre>
 
 This structure implements a mapping from keys to values. In this structure, multiple values can be mapped to the same key.
 
 ## Member Functions
-
-### Constructor
 
 ```c++
 map()
