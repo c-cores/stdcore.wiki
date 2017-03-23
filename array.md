@@ -20,9 +20,9 @@
 This structure implements dynamic array.
 
 ## Member Types
-* `typedef value_type type` so that generic wrappers can access this containers `value_type`
-* [array::iterator](array-iterator)
-* [array::const_iterator](array-const_iterator)
+* <code>typedef value_type type</code> so that generic wrappers can access this containers `value_type`
+* <code>struct <a href="array-iterator">iterator</a></code>
+* <code>struct <a href="array-const_iterator">const_iterator</a></code>
 
 ## Member Variables
 * `value_type *data` is a pointer to the data in memory.
