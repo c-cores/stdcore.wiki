@@ -24,10 +24,10 @@ This structure implements doubly linked list.
 
 ## Member Types
 * `typedef value_type type` so that generic wrappers can access this containers `value_type`
-* <code>list::<a href="list-end_item">end_item</a></code>
-* <code>list::<a href="list-item">item</a></code>
-* <code>list::<a href="list-iterator">iterator</a></code>
-* <code>list::<a href="list-const_iterator">const_iterator</a></code>
+* <code>struct <a href="list-end_item">end_item</a></code>
+* <code>struct <a href="list-item">item</a></code>
+* <code>struct <a href="list-iterator">iterator</a></code>
+* <code>struct <a href="list-const_iterator">const_iterator</a></code>
 
 ## Member Variables
 * `end_item left, right` defines the bounds of this linked list.
