@@ -9,6 +9,7 @@
     * [sparse_range::const_iterator](sparse_range-const_iterator)
 
 ### Standard Containers
+These containers implement standard ways to store and interact with different kinds of data.
 * [array](array) implements a dynamically allocated array.
     * [array::iterator](array-iterator)
     * [array::const_iterator](array-const_iterator)
@@ -27,12 +28,15 @@
     * [hash_set::iterator](hash_set-iterator)
     * [hash_set::const_iterator](hash_set-const_iterator)
 * [hash_map](hash_map) uses a hash_set of impliers.
+* [graph](graph) implements a basic graph with unlabeled directed arcs.
+
+### Interface Containers
+These containers serve to apply a different interface to an existing container. 
+* [slice](slice) provides a way to operate on sections of another container.
 
 ### Specialized Containers
-* [slice](slice) provides a way to operate on sections of another container.
 * [string](string) specialized container for dealing with text.
 * [bits](bits) specialized container for dealing with arbitrary binary strings.
-* [graph](graph) implements a basic graph with unlabeled directed arcs.
 
 ### Input/Output
 * [file](file) wrapper of c FILE.
