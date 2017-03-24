@@ -20,17 +20,29 @@ template &lt;class container&gt;
 struct slice : container
 </pre>
 
-This type of structure is called an **interface** and serves to apply a different interface to an existing container. This particular int
+Interface containers like this one serve to apply a different interface to an existing container. Slices allow you to interact with a container of iterators or pointers as if it were instead a container of values.
 
 ## Member Types
-* <code>typedef value_type type</code> so that generic wrappers can access this containers `value_type`
-* <code>struct <a href="array-iterator">iterator</a></code>
-* <code>struct <a href="array-const_iterator">const_iterator</a></code>
+* <code>typedef <a href="#non-member-types">elem_type</a>&lt;container&gt;::type index_type</code> This is the type signature of the iterator or pointer that wrapped container stores.
+* <code>typedef <a href="#non-member-types">elem_type</a>&lt;index_type&gt;::type type</code> This is the type signature of the value that the iterators or pointers point to. This is effectively the slice's `value_type`.
+* <code>struct <a href="slice-iterator">iterator</a></code>
+* <code>struct <a href="slice-const_iterator">const_iterator</a></code>
 
-## Member Variables
-* `value_type *data` is a pointer to the data in memory.
-* `int count` keeps track of the number of elements stored in this array.
-* `int capacity` keeps track of the number of elements we can store at this location in memory.
+## Non-Member Types
+<pre>
+template <class container>
+struct elem_type
+{
+  typedef typename container::type type;
+};
+
+template <class value>
+struct elem_type<value*>
+{
+  typedef value type;
+};
+</pre>
+This serves to extract the type information of an iterator, a pointer, or a container. This is necessary for keeping slices relatively generic and insensitive to the storage medium.
 
 ## Member Functions
 
