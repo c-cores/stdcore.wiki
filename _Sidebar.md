@@ -16,14 +16,14 @@
 * [hash_map](hash_map)
 * [graph](graph)
 
+## Interface Containers
+
+* [slice](slice)
+
 ## Specialized Containers
 
 * [string](string)
 * [bits](bits)
-
-## Interface Containers
-
-* [slice](slice)
 
 ## Input/Output
 
