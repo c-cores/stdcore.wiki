@@ -29,7 +29,7 @@ Interface containers like this one serve to apply a different interface to an ex
 * <code>struct <a href="slice-const_iterator">const_iterator</a></code>
 
 ## Non-Member Types
-<pre>
+```c++
 template <class container>
 struct elem_type
 {
@@ -41,7 +41,7 @@ struct elem_type<value*>
 {
   typedef value type;
 };
-</pre>
+```
 This serves to extract the type information of an iterator, a pointer, or a container. This is necessary for keeping slices relatively generic and insensitive to the storage medium.
 
 ## Member Functions
