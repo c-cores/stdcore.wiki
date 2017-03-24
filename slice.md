@@ -1,7 +1,7 @@
 [std/slice.h](https://github.com/nbingham1/stdcore/blob/master/std/slice.h)
 
 * [Member Types](#member-types)
-* [Member Variables](#member-variables)
+* [Non-Member Types](#non-member-types)
 * [Member Functions](#member-functions)
     * [Constructor](#constructor)
     * [Utility](#utility)
@@ -23,7 +23,7 @@ struct slice : container
 Interface containers like this one serve to apply a different interface to an existing container. Slices allow you to interact with a container of iterators or pointers as if it were instead a container of values.
 
 ## Member Types
-* <code>typedef <a href="#non-member-types">elem_type</a>&lt;container&gt;::type index_type</code> This is the type signature of the iterator or pointer that wrapped container stores.
+* <code>typedef <a href="#non-member-types">elem_type</a>&lt;container&gt;::type index_type</code> This is the type signature of the iterator or pointer that the wrapped container stores.
 * <code>typedef <a href="#non-member-types">elem_type</a>&lt;index_type&gt;::type type</code> This is the type signature of the value that the iterators or pointers point to. This is effectively the slice's `value_type`.
 * <code>struct <a href="slice-iterator">iterator</a></code>
 * <code>struct <a href="slice-const_iterator">const_iterator</a></code>
