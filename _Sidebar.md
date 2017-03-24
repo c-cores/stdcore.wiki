@@ -14,13 +14,16 @@
 * [map](map)
 * [hash_set](hash_set)
 * [hash_map](hash_map)
+* [graph](graph)
 
 ## Specialized Containers
 
-* [slice](slice)
 * [string](string)
 * [bits](bits)
-* [graph](graph)
+
+## Interface Containers
+
+* [slice](slice)
 
 ## Input/Output
 
