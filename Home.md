@@ -18,17 +18,17 @@ These containers implement standard ways to store and interact with different ki
     * <code><a href="list-item">item</a></code>
     * <code><a href="list-iterator">iterator</a></code>
     * <code><a href="list-const_iterator">const_iterator</a></code>
-* [index_list](index_list) implements a doubly linked list with indexed elements.
-    * [index_list::end_item](index_list-end_item)
-    * [index_list::item](index_list-item)
-    * [index_list::iterator](index_list-iterator)
-    * [index_list::const_iterator](index_list-const_iterator)
-* [map](map) uses a linked list of impliers with binary search.
-* [hash_set](hash_set) uses a list of values indexed by an array of iterators.
-    * [hash_set::iterator](hash_set-iterator)
-    * [hash_set::const_iterator](hash_set-const_iterator)
-* [hash_map](hash_map) uses a hash_set of impliers.
-* [graph](graph) implements a basic graph with unlabeled directed arcs.
+* <code><a href="index_list">index_list</a></code> implements a doubly linked list with indexed elements.
+    * <code><a href="index_list-end_item">end_item</a></code>
+    * <code><a href="index_list-item">item</a></code>
+    * <code><a href="index_list-iterator">iterator</a></code>
+    * <code><a href="index_list-const_iterator">const_iterator</a></code>
+* <code><a href="map">map</a></code> uses a linked list of impliers with binary search.
+* <code><a href="hash_set">hash_set</a></code> uses a list of values indexed by an array of iterators.
+    * <code><a href="hash_set-iterator">iterator</a></code>
+    * <code><a href="hash_set-const_iterator">const_iterator</a></code>
+* <code><a href="hash_map">hash_map</a></code> uses a hash_set of impliers.
+* <code><a href="graph">graph</a></code> implements a basic graph with unlabeled directed arcs.
 
 ### Interface Containers
 These containers serve to apply a different interface to an existing container. 
