@@ -32,7 +32,9 @@ These containers implement standard ways to store and interact with different ki
 
 ### Interface Containers
 These containers serve to apply a different interface to an existing container. 
-* [slice](slice) provides a way to operate on sections of another container.
+* <code><a href="slice">slice</a></code> provides a way to operate on sections of another container.
+    * <code>slice::<a href="slice-iterator">iterator</a></code>
+    * <code>slice::<a href="slice-const_iterator">const_iterator</a></code>
 
 ### Specialized Containers
 * [string](string) specialized container for dealing with text.
