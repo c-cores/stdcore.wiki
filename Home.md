@@ -1,5 +1,5 @@
 ### Simple Containers
-* <code><a href="pair>pair</a></code> is a basic structure for quickly grouping values together.
+* <code><a href="pair">pair</a></code> is a basic structure for quickly grouping values together.
 * <code><a href="implier">implier</a></code> is a key-value pair that enables mapped value containers.
 * <code><a href="fill">fill</a></code> contains N duplicates of one value.
     * fill::<code><a href="fill-const_iterator">const_iterator</a></code>
