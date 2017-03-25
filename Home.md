@@ -33,19 +33,19 @@ These containers implement standard ways to store and interact with different ki
 ### Interface Containers
 These containers serve to apply a different interface to an existing container. 
 * <code><a href="slice">slice</a></code> provides a way to operate on sections of another container.
-    * <code>slice::<a href="slice-iterator">iterator</a></code>
-    * <code>slice::<a href="slice-const_iterator">const_iterator</a></code>
+    * <code><a href="slice-iterator">iterator</a></code>
+    * <code><a href="slice-const_iterator">const_iterator</a></code>
 
 ### Specialized Containers
-* [string](string) specialized container for dealing with text.
-* [bits](bits) specialized container for dealing with arbitrary binary strings.
+* <code><a href="string">string</a></code> specialized container for dealing with text.
+* <code><a href="bits">bits</a></code> specialized container for dealing with arbitrary binary strings.
 
 ### Input/Output
-* [file](file) wrapper of c FILE.
-* [ascii_stream](ascii_stream) buffered stream for text output.
-* [binary_stream](binary_stream) buffered stream for binary output.
+* <code><a href="file">file</a></code> wrapper of c FILE.
+* <code><a href="ascii_stream">ascii_stream</a></code> buffered stream for text output.
+* <code><a href="binary_stream">binary_stream</a></code> buffered stream for binary output.
 
 ### Algorithm
-* [algorithm](algorithm) basic algorithms and arithmetic on containers.
-* [sort](sort) sorting algorithms for containers.
-* [search](search) searching algorithms for containers.
+* <code><a href="algorithm">algorithm</a></code> basic algorithms and arithmetic on containers.
+* <code><a href="sort">sort</a></code> sorting algorithms for containers.
+* <code><a href="search">search</a></code> searching algorithms for containers.
