@@ -10,14 +10,14 @@
 
 ### Standard Containers
 These containers implement standard ways to store and interact with different kinds of data.
-* [array](array) implements a dynamically allocated array.
-    * [array::iterator](array-iterator)
-    * [array::const_iterator](array-const_iterator)
-* [list](list) implements a doubly linked list.
-    * [list::end_item](list-end_item)
-    * [list::item](list-item)
-    * [list::iterator](list-iterator)
-    * [list::const_iterator](list-const_iterator)
+* <code><a href="array">array</a></code> implements a dynamically allocated array.
+    * <code><a href="array-iterator">iterator</a></code>
+    * <code><a href="array-const_iterator>const_iterator</a></code>
+* <code><a href="list">list</a></code> implements a doubly linked list.
+    * <code><a href="list-end_item">end_item</a></code>
+    * <code><a href="list-item">item</a></code>
+    * <code><a href="list-iterator">iterator</a></code>
+    * <code><a href="list-const_iterator">const_iterator</a></code>
 * [index_list](index_list) implements a doubly linked list with indexed elements.
     * [index_list::end_item](index_list-end_item)
     * [index_list::item](index_list-item)
