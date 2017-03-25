@@ -12,7 +12,7 @@
 These containers implement standard ways to store and interact with different kinds of data.
 * <code><a href="array">array</a></code> implements a dynamically allocated array.
     * <code><a href="array-iterator">iterator</a></code>
-    * <code><a href="array-const_iterator>const_iterator</a></code>
+    * <code><a href="array-const_iterator">const_iterator</a></code>
 * <code><a href="list">list</a></code> implements a doubly linked list.
     * <code><a href="list-end_item">end_item</a></code>
     * <code><a href="list-item">item</a></code>
