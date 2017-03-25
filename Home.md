@@ -2,11 +2,11 @@
 * <code><a href="pair">pair</a></code> is a basic structure for quickly grouping values together.
 * <code><a href="implier">implier</a></code> is a key-value pair that enables mapped value containers.
 * <code><a href="fill">fill</a></code> contains N duplicates of one value.
-    * fill::<code><a href="fill-const_iterator">const_iterator</a></code>
+    * <code>fill::<a href="fill-const_iterator">const_iterator</a></code>
 * <code><a href="range">range</a></code> contains a set of consecutive values.
-    * range::<code><a href="range-const_iterator">const_iterator</a></code>
+    * <code>range::<a href="range-const_iterator">const_iterator</a></code>
 * <code><a href="sparse_range">sparse_range</a></code> contains a set of consecutive values separated by a certain step size.
-    * sparse_range::<code><a href="sparse_range-const_iterator">const_iterator</a></code>
+    * <code>sparse_range::<a href="sparse_range-const_iterator">const_iterator</a></code>
 
 ### Standard Containers
 These containers implement standard ways to store and interact with different kinds of data.
