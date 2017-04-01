@@ -25,8 +25,8 @@ This structure implements a graph of labeled nodes with unlabeled arcs. The node
 > We use a linked list to store the nodes so that the arcs aren't invalidated every time we add or remove a node. Furthermore, the arcs are unlabeled because a graph with labeled arcs can be implemented by a bipartite graph with unlabeled arcs.
 
 ## Member Types
- * `struct iterator`
- * `struct const_iterator`
+ * <code>struct <a href="graph-iterator">iterator</a></code>
+ * <code>struct <a href="graph-const_iterator">const_iterator</a></code>
  * <code>typedef <a href="array">array</a>&lt;iterator&gt; links</code>
  * <code>typedef <a href="array">array</a>&lt;const_iterator&gt; const_links</code>
  * <code>typedef <a href="array">array</a>&lt;iterator&gt;::<a href="array-iterator">iterator</a> link_iterator</code>
@@ -65,283 +65,60 @@ Returns the number of nodes in this graph.
 iterator begin()
 const_iterator begin() const
 ```
-Returns an iterator to the first element.
+Returns an iterator to the first node in the list.
 
 ```c++
 iterator end()
 const_iterator end() const
 ```
-returns an iterator to one after the last element.
+returns an iterator to one after the last node in the list.
 
 ```c++
 iterator rbegin()
 const_iterator rbegin() const
 ```
-returns an iterator to the last element.
+returns an iterator to the last node in the list.
 
 ```c++
 iterator rend()
 const_iterator rend() const
 ```
-returns an iterator to one before the first element.
+returns an iterator to one before the first node in the list.
 
 ```c++
-iterator at(int i)
-const_iterator at(int i) const
+links next(const links &curr)
+const_links next(const const_links &curr)
 ```
-returns an iterator to the `i`th element.
-
-### Accessors
-`value_type &front()`
-Returns the value of the first element.
-
-`value_type &back()`
-Returns the value of the last element.
-
-`value_type &get(int i)`
-Returns the value of the `i`th element.
-
-`value_type *ptr(int i)`
-Returns a pointer to the `i`th element.
-
-`value_type &operator[](int i)`
-Returns the value of the `i`th element.
-
-### Slicing
-```c++
-slice<array<value_type> > deref()
-```
-wraps this array with a [slice](slice). This is particularly useful if an algorithm gives you a container filled with iterators. You can convert it into a [slice](slice) with a single call to this function.
+Get the nodes proceeding one or more nodes in `curr` in the graph by following outgoing arcs.
 
 ```c++
-array<int> idx()
+links prev(const links &curr)
+const_links prev(const const_links &curr)
 ```
-If this container is filled with iterators, it returns the index of each iterator.
+Get the nodes preceding one or more nodes in `curr` in the graph by following incoming arcs.
 
 ```c++
-slice<range<iterator> > sub(int start, int end)
-slice<range<const_iterator> > sub(int start, int end) const
-array<value_type> subcpy(int start, int end) const
+map<iterator, array<link_iterator> > next_conj(links curr)
 ```
-returns a [slice](slice) or copy of the elements within the range [`start`,`end`).
+Map each node proceeding one or more nodes in `curr`, to the nodes it proceeds.
 
 ```c++
-slice<range<iterator> > sub(int start)
-slice<range<const_iterator> > sub(int start) const
-array<value_type> subcpy(int start) const
+map<iterator, array<link_iterator> > prev_conj(links curr)
 ```
-returns a [slice](slice) or copy of this container of the elements after `start`.
-
-```c++
-slice<range<iterator> > sub()
-slice<range<const_iterator> > sub() const
-array<value_type> subcpy()
-```
-returns a [slice](slice) or copy of all the elements in this container.
-
-```c++
-static slice<range<const_iterator> > sub(iterator start, iterator end)
-static slice<range<const_iterator> > sub(const_iterator start, const_iterator end)
-```
-returns a [slice](slice) of all the elements within the range [`start`,`end`) of a range container.
-
-```c++
-array<container::iterator> sample(container &c)
-array<container::const_iterator> sample(const container &c)
-```
-uses the values of the range container as indices into `c`. Returns another range container with the indexed value from `c`.
+Map each node preceding one or more nodes in `curr`, to the nodes it preceeds.
 
 ### Modifiers
 ```c++
-void alloc_front(unsigned int n = 1)
-void alloc_back(unsigned int n = 1)
+iterator insert(const value_type &value)
 ```
-This expands the array `n` elements into the pre-allocated `capacity` if there is enough, placing the new elements at the beginning or end of the array. Otherwise, it reallocates the array with some additional `capacity`.
+Create a new node in the graph.
 
 ```c++
-void alloc_back_unsafe(unsigned int n = 1)
+graph<value_type> &operator=(const graph<value_type> &copy)
 ```
-This assumes that there is enough `capacity` to expand the array size without reallocation. This is used internally.
+Copy one graph to another.
 
 ```c++
-static void drop(iterator start, iterator end)
+void update_index(end_node *loc)
 ```
-This deletes a range of array iterators from its parent container.
-
-```c++
-void drop(int start, int end)
-```
-This deletes a range of elements from this array from `start` to `end`.
-
-```c++
-void drop_back(int n = 1)
-void drop_front(int n = 1)
-```
-deletes `n` elements from the beginning or end of the array.
-
-```c++
-static array<value_type> pop(iterator start, iterator end)
-```
-removes a range of elements from its parent array and places them in a new array which is then returned to the user.
-
-```c++
-array<value_type> pop(int start, int end)
-```
-removes a range of elements from this array and places them in a new array which is then returned to the user.
-
-```c++
-array<value_type> pop_back(int n = 1)
-array<value_type> pop_front(int n = 1)
-```
-removes `n` elements from the front or back of this array and places them in a new array which is then returned to the user.
-
-```c++
-void push_back(value_type v)
-void push_front(value_type v)
-```
-place a new element on the front or back of the array, resizing the array if necessary. See `alloc_front()` and `alloc_back()`.
-
-```c++
-void push_back_unsafe(value_type v)
-```
-place a new element on the back of the array, assuming that there is enough space. See `alloc_back_unsafe()`.
-
-```c++
-void append_back(const container &c)
-void append_front(const container &c)
-```
-place all of the elements in `c` on the front or back of the array, resizing the array if necessary.
-
-```c++
-void append_back_unsafe(const container &c)
-```
-place all of the elements in `c` on the back of the array assuming there is enough space. See `alloc_back_unsafe`.
-
-```c++
-static void replace(iterator start, iterator end, value_type v)
-static void replace(iterator start, iterator end, const container &c)
-```
-replace the elements in the range [start,end) in their parent container with either the value `v` or all of the elements in the container `c`.
-
-```c++
-void replace(int start, int end, value_type v)
-void replace(int start, int end, const container &c)
-```
-replace the elements in the range [start,end) in this array with either the value `v` or all of the elements in the container `c`.
-
-```c++
-void replace_back(int n, const value_type &v)
-void replace_back(int n, const container &c)
-void replace_front(int n, const value_type &v)
-void replace_front(int n, const container &c)
-```
-replace the first or last `n` elements of this array with either the value `v` or all of the elements in the container `c`.
-
-```c++
-void swap(array<value_type> &arr)
-```
-swaps the contents of this container with another.
-
-```c++
-void resize(int n, const value_type &v = value_type())
-```
-resize the container to a `count` of `n` elements, adding elements of `v` on the back or deleting elements from the back if necessary.
-
-```c++
-void reserve(int n)
-```
-ensure that the `capacity` of this array is at least `n` by allocating more memory if necessary.
-
-```c++
-void extend(int n)
-```
-add `n` to the current `capacity` by allocating more memory.
-
-```c++
-void clear()
-```
-clear all of the elements out of the array. The array stays allocated.
-
-```c++
-void release()
-```
-clear all of the elements out of the array and de-allocate it.
-
-```c++
-array<value_type> &operator=(const container &c)
-array<value_type> &operator=(const array<value_type> &c)
-```
-sets the contents of this container equal the contents of another.
-
-## Non-Member Functions
-### Arithmetic
-```c++
-array<value_type> &operator<<(array<value_type> &os, const container &c)
-array<value_type> &operator<<(array<value_type> &os, const value_type &v)
-```
-insert either the value `v` or all of the elements of the container `c` onto the end of the array.
-
-```c++
-array<value_type> operator+(const array<value_type> &os, const container &c)
-array<value_type> operator+(const array<value_type> &os, const value_type &v)
-```
-combine the elements of two containers and return the result. This doesn't affect either container.
-
-### Comparison
-```c++
-bool operator==(array<value_type1> a1, array<value_type2> a2)
-bool operator!=(array<value_type1> a1, array<value_type2> a2)
-bool operator<(array<value_type1> a1, array<value_type2> a2)
-bool operator>(array<value_type1> a1, array<value_type2> a2)
-bool operator<=(array<value_type1> a1, array<value_type2> a2)
-bool operator>=(array<value_type1> a1, array<value_type2> a2)
-```
-Compares two arrays by comparing each element from the beginning until a difference is found.
-
-```c++
-bool operator==(array<value_type1> a1, core::slice<container2> a2)
-bool operator!=(array<value_type1> a1, core::slice<container2> a2)
-bool operator<(array<value_type1> a1, core::slice<container2> a2)
-bool operator>(array<value_type1> a1, core::slice<container2> a2)
-bool operator<=(array<value_type1> a1, core::slice<container2> a2)
-bool operator>=(array<value_type1> a1, core::slice<container2> a2)
-bool operator==(core::slice<container1> a1, array<value_type2> a2)
-bool operator!=(core::slice<container1> a1, array<value_type2> a2)
-bool operator<(core::slice<container1> a1, array<value_type2> a2)
-bool operator>(core::slice<container1> a1, array<value_type2> a2)
-bool operator<=(core::slice<container1> a1, array<value_type2> a2)
-bool operator>=(core::slice<container1> a1, array<value_type2> a2)
-```
-Compares an array to a generic slice by comparing each element from the beginning until a difference is found.
-
-```c++
-bool operator==(array<value_type1> a1, range<value_type2> a2)
-bool operator!=(array<value_type1> a1, range<value_type2> a2)
-bool operator<(array<value_type1> a1, range<value_type2> a2)
-bool operator>(array<value_type1> a1, range<value_type2> a2)
-bool operator<=(array<value_type1> a1, range<value_type2> a2)
-bool operator>=(array<value_type1> a1, range<value_type2> a2)
-bool operator==(range<value_type1> a1, array<value_type2> a2)
-bool operator!=(range<value_type1> a1, array<value_type2> a2)
-bool operator<(range<value_type1> a1, array<value_type2> a2)
-bool operator>(range<value_type1> a1, array<value_type2> a2)
-bool operator<=(range<value_type1> a1, array<value_type2> a2)
-bool operator>=(range<value_type1> a1, array<value_type2> a2)
-```
-Compares an array to a range by comparing each element from the beginning until a difference is found.
-
-## Examples
-
-```c++
-#include <std/ascii_stream.h>
-#include <std/array.h>
-
-using namespace core;
-
-int main()
-{
-    array<int> arr = range<int>(0, 10);
-    cout << arr << endl;
-    return 0;
-}
-```
+Update the node indices after modifying the graph.
