@@ -22,6 +22,8 @@ struct graph
 
 This structure implements a graph of labeled nodes with unlabeled arcs. The nodes are stored as a linked list and the arcs are stored as an array of iterators at each graph node.
 
+> We use a linked list to store the nodes so that the arcs aren't invalidated every time we add or remove a node. Furthermore, the arcs are unlabeled because a graph with labeled arcs can be implemented by a bipartite graph with unlabeled arcs.
+
 ## Member Types
  * `struct iterator`
  * `struct const_iterator`
@@ -35,38 +37,28 @@ This structure implements a graph of labeled nodes with unlabeled arcs. The node
  * `struct node`
 
 ## Member Variables
-* `end_node left, right` is a pointer to the data in memory.
+* `end_node left, right` implements the linked list of nodes
 
 ## Member Functions
 
 ### Constructor
 
 ```c++
-array()
+graph()
 ```
-The default constructor, initializes `data` to `NULL`, `count` to `0` and `capacity` to `0`.
+The default constructor sets up the linked list of nodes the same way <code><a href="index_list">index_list</a></code> does.
 
 ```c++
-array(const value_type &value)
-array(const container &store)
-array(const array<value_type> &store)
+graph(const graph<value_type> &copy)
 ```
-Copy the contents of another container into this array.
-
-```c++
-array(iterator left, iterator right)
-array(const_iterator left, const_iterator right)
-array(container::iterator left, container::iterator right)
-array(container::const_iterator left, container::const_iterator right)
-```
-copy the elements within the iterator range [left,right) into this array.
+Copy the contents of another graph into this one.
 
 ### Utility
-`static array<value_type> values(int n, ...)`
-initializes and returns an array given `n` values.
+`void clear()`
+Deletes all of the nodes in this graph, making it empty.
 
 `int size()`
-Returns `count`.
+Returns the number of nodes in this graph.
 
 ### Iterators
 ```c++
