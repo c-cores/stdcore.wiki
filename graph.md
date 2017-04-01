@@ -31,11 +31,11 @@ This structure implements a graph of labeled nodes with unlabeled arcs. The node
  * <code>typedef <a href="array">array</a>&lt;const_iterator&gt;::<a href="array-iterator">iterator</a> const_link_iterator</code>
  * <code>typedef <a href="array">array</a>&lt;iterator&gt;::<a href="array-const_iterator">const_iterator</a> link_const_iterator</code>
  * <code>typedef <a href="array">array</a>&lt;const_iterator&gt;::<a href="array-const_iterator">const_iterator</a> const_link_const_iterator</code>
+ * `struct end_node`
+ * `struct node`
 
 ## Member Variables
-* `value_type *data` is a pointer to the data in memory.
-* `int count` keeps track of the number of elements stored in this array.
-* `int capacity` keeps track of the number of elements we can store at this location in memory.
+* `end_node left, right` is a pointer to the data in memory.
 
 ## Member Functions
 
