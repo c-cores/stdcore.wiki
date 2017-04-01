@@ -19,8 +19,8 @@
 Wraps an iterator from the base container to point to a location in a slice.
 
 ## Member Types
-<code>typedef container::iterator::type iter_type</code> is a quick alias to get to the original iterator's data type.
-<code>typedef <a href="https://github.com/nbingham1/stdcore/wiki/slice#non-member-types">elem_type</a>&lt;container::iterator::type&gt;::type type</code> so that generic wrappers can access the parent container's `value_type`
+ * <code>typedef container::iterator::type iter_type</code> is a quick alias to get to the original iterator's data type.
+ * <code>typedef <a href="https://github.com/nbingham1/stdcore/wiki/slice#non-member-types">elem_type</a>&lt;container::iterator::type&gt;::type type</code> so that generic wrappers can access the parent container's `value_type`
 
 ## Member Functions
 
