@@ -6,13 +6,7 @@
     * [Constructor](#constructor)
     * [Utility](#utility)
     * [Iterators](#iterators)
-    * [Accessors](#accessors)
-    * [Slicing](#slicing)
     * [Modifiers](#modifiers)
-* [Non-Member Functions](#non-member-functions)
-    * [Arithmetic](#arithmetic)
-    * [Comparison](#comparison)
-* [Examples](#examples)
 
 ***
 <pre>
@@ -100,12 +94,12 @@ Get the nodes preceding one or more nodes in `curr` in the graph by following in
 ```c++
 map<iterator, array<link_iterator> > next_conj(links curr)
 ```
-Map each node proceeding one or more nodes in `curr`, to the nodes it proceeds.
+Map each node proceeding one or more nodes in `curr` to the nodes it proceeds.
 
 ```c++
 map<iterator, array<link_iterator> > prev_conj(links curr)
 ```
-Map each node preceding one or more nodes in `curr`, to the nodes it preceeds.
+Map each node preceding one or more nodes in `curr` to the nodes it preceeds.
 
 ### Modifiers
 ```c++
