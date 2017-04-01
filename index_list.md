@@ -21,10 +21,10 @@ This structure implements doubly linked list with indexed nodes.
 
 ## Member Types
 * `typedef value_type type` so that generic wrappers can access this containers `value_type`
-* [index_list::end_item](index_list-end_item)
-* [index_list::item](index_list-item)
-* [index_list::iterator](index_list-iterator)
-* [index_list::const_iterator](index_list-const_iterator)
+* <code>struct <a href="index_list-end_item">end_item</a></code>
+* <code>struct <a href="index_list-item">item</a></code>
+* <code>struct <a href="index_list-iterator">iterator</a></code>
+* <code>struct <a href="index_list-const_iterator">const_iterator</a></code>
 
 ## Member Variables
 * `end_item left, right` defines the bounds of this linked list.
