@@ -1,7 +1,6 @@
 [std/slice.h](https://github.com/nbingham1/stdcore/blob/master/std/slice.h)
 
 * [Member Types](#member-types)
-* [Member Variables](#member-variables)
 * [Member Functions](#member-functions)
     * [Constructor](#constructor)
     * [Utility](#utility)
@@ -10,7 +9,6 @@
     * [Comparison](#comparison)
     * [Slicing](#slicing)
     * [Modifiers](#modifiers)
-* [Examples](#examples)
 
 ***
 [slice](slice)
