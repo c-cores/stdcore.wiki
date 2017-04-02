@@ -27,8 +27,8 @@ This structure implements a graph of labeled nodes with unlabeled arcs. The node
  * <code>typedef <a href="array">array</a>&lt;const_iterator&gt;::<a href="array-iterator">iterator</a> const_link_iterator</code>
  * <code>typedef <a href="array">array</a>&lt;iterator&gt;::<a href="array-const_iterator">const_iterator</a> link_const_iterator</code>
  * <code>typedef <a href="array">array</a>&lt;const_iterator&gt;::<a href="array-const_iterator">const_iterator</a> const_link_const_iterator</code>
- * `struct end_node`
- * `struct node`
+ * <code>struct <a href="graph-end_node">end_node</a></code>
+ * <code>struct <a href="graph-node">node</a></code>
 
 ## Member Variables
 * `end_node left, right` implements the linked list of nodes
