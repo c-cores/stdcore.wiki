@@ -6,7 +6,7 @@
 
 ***
 [graph](graph)
-* `struct node` : [end_node](graph-end_node)
+* <code>struct node : <a href="graph-end_node">end_node</a></code>
 
 A node in a graph.
 
