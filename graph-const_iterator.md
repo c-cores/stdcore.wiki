@@ -65,28 +65,28 @@ returns the current `index` of this iterator.
 
 ### Iteration
 
-`iterator &operator++()`
+`const_iterator &operator++()`
 Increments the iterator to the next item.
 
-`iterator &operator--()`
+`const_iterator &operator--()`
 Decrements the iterator to the previous item.
 
-`iterator &operator+=(int n)`
+`const_iterator &operator+=(int n)`
 Increments the iterator by `n`.
 
-`iterator &operator-=(int n)`
+`const_iterator &operator-=(int n)`
 Decrements the iterator by `n`.
 
-`iterator operator+(int n)`
+`const_iterator operator+(int n)`
 Returns the iterator `n` elements ahead of this one.
 
-`iterator operator-(int n)`
+`const_iterator operator-(int n)`
 Returns the iterator `n` elements behind this one.
 
-`links &next()`
+`const_links next()`
 Return the proceeding nodes in the graph from this iterator.
 
-`links &prev()`
+`const_links prev()`
 Return the preceding nodes in the graph from this iterator.
 
 ### Comparison
@@ -116,6 +116,7 @@ Returns the number of elements between `i` and this iterator by subtracting indi
 ### Modifiers
 
 ```c++
-iterator &operator=(const iterator &copy)
+const_iterator &operator=(const iterator &copy)
+const_iterator &operator=(const const_iterator &copy)
 ```
 set the `root` and `loc` of this iterator equal to that of another.
