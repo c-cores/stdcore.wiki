@@ -8,9 +8,7 @@
     * [Accessors](#accessors)
     * [Iteration](#iteration)
     * [Comparison](#comparison)
-    * [Slicing](#slicing)
     * [Modifiers](#modifiers)
-* [Examples](#examples)
 
 ***
 [graph](graph)
