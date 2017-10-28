@@ -1,3 +1,5 @@
+NOTE: This page is out of date. Most of the containers are the same, however the streaming functionality has changed and there is now an abstract base class for all containers.
+
 ### Simple Containers
 
 <code><a href="pair">pair</a></code> is a basic structure for quickly grouping values together.
